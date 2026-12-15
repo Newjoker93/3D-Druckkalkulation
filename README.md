@@ -135,7 +135,7 @@ Oben rechts wählst du zwischen Violett (Standard), Blau, Grün, edlem Weiß und
 
 ## Layout
 
-Das Layout passt sich der Fensterbreite an: eine Spalte auf dem Handy, zwei Spalten ab etwa 700 Pixel, drei ab 1000 Pixel und vier ab 1300 Pixel (Verkaufspreis, Das Teil, Deine Einstellungen, Kosten).
+Das Layout passt sich der Fensterbreite an: eine Spalte auf dem Handy und zwei Spalten ab etwa 700 Pixel. Ab etwa 1000 Pixel Fensterbreite steht oben eine breite Ergebnisleiste mit Verkaufspreis und Gewinn über die ganze Breite, darunter drei Spalten: Das Teil, Deine Einstellungen sowie Kosten pro Stück mit Mengenrabatt.
 
 ## Datenspeicherung
 
@@ -156,3 +156,6 @@ Dieses Programm ersetzt keine Steuer- oder Rechtsberatung. Bitte prüfe diese Pu
 - Viele Modelle von Plattformen wie Printables oder Thingiverse sind nur für nichtkommerzielle Nutzung freigegeben. Verkaufe nur eigene Designs oder Modelle mit passender Lizenz, und achte auf Marken- und Urheberrechte.
 - Für Online-Verkäufe gelten Impressum, Widerrufsbelehrung und Produktsicherheitsvorgaben (GPSR). Bei Verpackungen kommt die Registrierung bei LUCID dazu.
 
+## Lizenz
+
+[Hier die gewählte Lizenz eintragen, z. B. MIT. Die Lizenzdatei `LICENSE` im Repository ablegen.]
