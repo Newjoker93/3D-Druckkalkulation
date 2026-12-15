@@ -145,6 +145,7 @@ body[data-th='dunkel'] .chk input{accent-color:#bbb}
   <label>Rabatt ab 5 Stück (%)<input id="rab5" type="number" inputmode="decimal" value="5"></label>
   <label>Rabatt ab 10 Stück (%)<input id="rab10" type="number" inputmode="decimal" value="10"></label>
   <label>Rabatt ab 25 Stück (%)<input id="rab25" type="number" inputmode="decimal" value="15"></label>
+  <label>Rüstzeit pro Auftrag (Min.)<input id="rust" type="number" inputmode="decimal" value="10"></label>
  </div>
  <label class="chk"><input id="mwstOn" type="checkbox"> MwSt. aufschlagen (nicht Kleinunternehmer)</label>
  <label class="chk"><input id="versOn" type="checkbox" checked> Versand dem Kunden berechnen (sonst trage ich ihn)</label>
@@ -154,15 +155,15 @@ body[data-th='dunkel'] .chk input{accent-color:#bbb}
  <h2>📊 Kosten pro Stück</h2>
  <div id="bar"></div>
  <div id="rows"></div>
- <h2 style="margin-top:20px">📈 Staffel: Preis nach Menge</h2>
+ <h2 style="margin-top:20px">📈 Mengenrabatt</h2>
  <div id="tier"></div>
 </div>
 </main>
 <script>
-var ids=["gew","abf","h","m","qty","nach","fil","kwh","w","ver","lohn","pack","fehl","mar","gebuehr","mwst","mat","vers","gfix","fixm","fixn","rab5","rab10","rab25"];
+var ids=["gew","abf","h","m","qty","nach","fil","kwh","w","ver","lohn","pack","fehl","mar","gebuehr","mwst","mat","vers","gfix","fixm","fixn","rab5","rab10","rab25","rust"];
 var MAT={pla:240,petg:300,abs:450,pc:540};
 var LAST={};
-var IC={"Filament":"🧵","Strom":"⚡","Geräteverschleiß":"🔧","Nachbearbeitung":"✋","Verpackung/Sonstiges":"📦","Fehldruck-Rücklage":"⚠️","Fixkosten-Anteil":"🏢","Versand":"🚚","Selbstkosten":"🧮","Plattformgebühr":"💳","Gewinn":"💰","MwSt.":"🏛️"};
+var IC={"Filament":"🧵","Strom":"⚡","Geräteverschleiß":"🔧","Nachbearbeitung":"✋","Verpackung/Sonstiges":"📦","Fehldruck-Rücklage":"⚠️","Fixkosten-Anteil":"🏢","Versand":"🚚","Rüstzeit-Anteil":"⏱️","Selbstkosten":"🧮","Plattformgebühr":"💳","Gewinn":"💰","MwSt.":"🏛️"};
 var KEY="druckkalk-v1";
 function $(i){return document.getElementById(i)}
 function n(i){var v=parseFloat(String($(i).value).replace(",","."));return isNaN(v)?0:v}
@@ -182,29 +183,30 @@ function calc(){
  var fix=n("fixn")>0?n("fixm")/n("fixn"):0;
  var vt=$("versOn").checked?n("vers"):0;
  var versK=$("versOn").checked?0:n("vers")/q;
- var kosten=basis+fehl+fix+versK;
+ var rustT=n("rust")/60*n("lohn"),rustK=rustT/q;
+ var kosten=basis+fehl+fix+versK+rustK;
  var rate=n("mar")/100+n("gebuehr")/100;
  var fixfee=n("gfix")/q;
  var netto=rate<1?(kosten+fixfee)/(1-rate):0;
  var gebuehr=netto*n("gebuehr")/100+fixfee;
  var gewinn=netto-gebuehr-kosten;
  var brutto=$("mwstOn").checked?netto*(1+n("mwst")/100):netto;
- LAST={m:material,s:strom,v:verschl,a:arbeit,p:pack,f:fehl,x:fix,vk:versK,k:kosten,g:gewinn,net:netto};
+ LAST={m:material,s:strom,v:verschl,a:arbeit,p:pack,f:fehl,x:fix,vk:versK,rk:rustK,rt:rustT,k:kosten,g:gewinn,net:netto};
  var q=n("qty")||1;
  $("price").textContent=rate<1?eur(brutto):"Marge zu hoch";
  $("psub").textContent=rate<1?("Gewinn "+eur(gewinn)+" pro Stück · "+eur(gewinn*q)+" bei "+q+" Stück · Gesamt "+eur(brutto*q)+(vt?" + "+eur(vt)+" Versand":"")):"";
- var r=[["Filament",material],["Strom ("+hours.toFixed(2)+" h)",strom],["Geräteverschleiß",verschl],["Nachbearbeitung",arbeit],["Verpackung/Sonstiges",pack],["Fehldruck-Rücklage",fehl],["Fixkosten-Anteil",fix],["Versand (Anteil)",versK],["Selbstkosten",kosten],["Plattformgebühr",gebuehr],["Gewinn",gewinn]];
+ var r=[["Filament",material],["Strom ("+hours.toFixed(2)+" h)",strom],["Geräteverschleiß",verschl],["Nachbearbeitung",arbeit],["Verpackung/Sonstiges",pack],["Fehldruck-Rücklage",fehl],["Fixkosten-Anteil",fix],["Versand (Anteil)",versK],["Rüstzeit-Anteil",rustK],["Selbstkosten",kosten],["Plattformgebühr",gebuehr],["Gewinn",gewinn]];
  if($("mwstOn").checked)r.push(["MwSt.",brutto-netto]);
  $("rows").innerHTML=r.map(function(x){var b=(x[0]=="Selbstkosten"||x[0]=="Gewinn")?" style=\"font-weight:700\"":"";return "<div class=\"row\""+b+"><span><i class=\"ico\">"+(IC[x[0].split(" (")[0]]||"•")+"</i>"+x[0]+"</span><span>"+eur(x[1])+"</span></div>"}).join("");
 }
 function deco(){var L=LAST;if(!L||!(L.k>0))return;
-var segs=[["Filament",L.m,"#ff7a1a"],["Strom",L.s,"#ffc933"],["Arbeit &amp; Geräte",L.a+L.v,"#2b9bf0"],["Sonstiges",L.p+L.f+L.x+L.vk,"#e0457b"]];
+var segs=[["Filament",L.m,"#ff7a1a"],["Strom",L.s,"#ffc933"],["Arbeit &amp; Geräte",L.a+L.v+L.rk,"#2b9bf0"],["Sonstiges",L.p+L.f+L.x+L.vk,"#e0457b"]];
 var tot=segs.reduce(function(a,x){return a+x[1]},0)||1;
 $("bar").innerHTML="<div class='stk'>"+segs.map(function(x){return "<span style='width:"+(x[1]/tot*100)+"%;background:"+x[2]+"'></span>"}).join("")+"</div><div class='leg'>"+segs.map(function(x){return "<span><i style='background:"+x[2]+"'></i>"+x[0]+" "+Math.round(x[1]/tot*100)+" %</span>"}).join("")+"</div>";
 var rs=$("rows").querySelectorAll(".row[style]");var gr=rs[rs.length-1];
 if(gr){var mr=L.net>0?L.g/L.net:0;gr.style.background=mr>=0.25?"#1f9d55":(mr>=0.1?"#ff7a1a":"#d93a3a")}
-var k0=L.k-L.vk,rate=n("mar")/100+n("gebuehr")/100,vo=$("versOn").checked,mw=$("mwstOn").checked?1+n("mwst")/100:1;
-$("tier").innerHTML=rate>=1?"":[[1,0],[5,n("rab5")],[10,n("rab10")],[25,n("rab25")]].map(function(a){var q=a[0],d=a[1]/100,vk=vo?0:n("vers")/q,ff=n("gfix")/q,k=k0+vk,net=(k+ff)/(1-rate)*(1-d),g=net-(net*n("gebuehr")/100+ff)-k;return "<div class='row'><span><i class='ico'>📦</i>"+q+" Stück</span><span>"+eur(net*mw)+(d?" (−"+a[1]+" %)":"")+" · Gewinn "+eur(g)+"</span></div>"}).join("")}
+var k0=L.k-L.vk-L.rk,rate=n("mar")/100+n("gebuehr")/100,vo=$("versOn").checked,mw=$("mwstOn").checked?1+n("mwst")/100:1;
+$("tier").innerHTML=rate>=1?"":[[1,0],[5,n("rab5")],[10,n("rab10")],[25,n("rab25")]].map(function(a){var q=a[0],d=a[1]/100,vk=vo?0:n("vers")/q,ff=n("gfix")/q,k=k0+vk+L.rt/q,net=(k+ff)/(1-rate)*(1-d),g=net-(net*n("gebuehr")/100+ff)-k;return "<div class='row'><span><i class='ico'>📦</i>"+q+" Stück</span><span>"+eur(net*mw)+(d?" (−"+a[1]+" %)":"")+" · Gewinn "+eur(g)+"</span></div>"}).join("")}
 function setTh(t){document.body.setAttribute("data-th",t);try{localStorage.setItem("druckkalk-th",t)}catch(e){}}
 try{var th0=localStorage.getItem("druckkalk-th");if(th0)document.body.setAttribute("data-th",th0)}catch(e){}
 $("themes").addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(t)setTh(t)});
