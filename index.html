@@ -100,6 +100,10 @@ body[data-th='dunkel'] input:focus,body[data-th='dunkel'] select:focus{outline-c
 body[data-th='dunkel'] .chk input{accent-color:#bbb}
 
 .bar{flex-wrap:wrap}
+@media (min-width:700px){main{max-width:none;width:100%;padding:20px 32px}}
+@media (min-width:1800px){main{padding:24px 48px;gap:20px}}
+@media (min-width:700px){main>.card:nth-child(2){grid-column:1/-1}}
+@media (min-width:1000px){main{grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto auto}main>.card:nth-child(2){grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:48px}main>.card:nth-child(2) h2{grid-column:1/-1}main>.card:nth-child(2) .price{font-size:64px}main>.card:nth-child(2) .sub{text-align:right;font-size:17px}main>.card:nth-child(3){grid-column:1;grid-row:3}main>.card:nth-child(4){grid-column:2;grid-row:3}main>.card:nth-child(5){grid-column:3;grid-row:3}}
 </style>
 </head>
 <body>
