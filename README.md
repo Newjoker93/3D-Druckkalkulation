@@ -155,7 +155,3 @@ Dieses Programm ersetzt keine Steuer- oder Rechtsberatung. Bitte prüfe diese Pu
 - Die Kleinunternehmerregelung hat Umsatzgrenzen (nach den zuletzt geprüften Angaben 25.000 € im Vorjahr und 100.000 € im laufenden Jahr, jeweils netto). Bitte aktuelle Werte prüfen.
 - Viele Modelle von Plattformen wie Printables oder Thingiverse sind nur für nichtkommerzielle Nutzung freigegeben. Verkaufe nur eigene Designs oder Modelle mit passender Lizenz, und achte auf Marken- und Urheberrechte.
 - Für Online-Verkäufe gelten Impressum, Widerrufsbelehrung und Produktsicherheitsvorgaben (GPSR). Bei Verpackungen kommt die Registrierung bei LUCID dazu.
-
-## Lizenz
-
-[Hier die gewählte Lizenz eintragen, z. B. MIT. Die Lizenzdatei `LICENSE` im Repository ablegen.]
