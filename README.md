@@ -13,7 +13,7 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 - Kostenaufschlüsselung pro Stück mit Symbolen und einem farbigen Kostenbalken
 - Gewinnanzeige mit Ampelfarben je nach Marge
 - Mengenrabatt-Tabelle für 1, 5, 10 und 25 Stück
-- Fünf Farbthemen: Violett, Blau, Grün, edles Weiß und neutrales Dunkel
+- Neun Farbthemen: Violett, Blau, Grün, edles Weiß, neutrales Dunkel, Sonnenuntergang, Rot, Gold und Rosa
 - Eigene Einstellungen und Farbthema werden im Browser gespeichert
 - Mobil und am PC nutzbar, auf breiten Bildschirmen mit mehreren Spalten nebeneinander
 
@@ -131,7 +131,7 @@ Im Thema „Dunkel" ist die Zeile bewusst grau. Der Kostenbalken zeigt den Antei
 
 ## Farbthemen
 
-Oben rechts wählst du zwischen Violett (Standard), Blau, Grün, edlem Weiß und neutralem Dunkel. Die Wahl wird im Browser gespeichert.
+Oben rechts wählst du zwischen Schwarz, Weiß, Violett, Blau, Grün, Sonnenuntergang, Rot, Gold und Rosa. Beim ersten Öffnen ist Gold voreingestellt. Die Wahl wird im Browser gespeichert.
 
 ## Layout
 

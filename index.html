@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>3D-Druck Kalkulator</title>
-<meta name="claude:search" content="Preiskalkulator für 3D-Drucke. Man gibt Filamentpreis, Gewicht, Druckzeit, Strompreis und Aufschläge ein und erhält Selbstkosten, Verkaufspreis und Gewinn. Dunkle Smart-Home-Wandpanel-Optik mit Farbverlauf, abgerundeten Karten und Pillen-Zeilen für Eingaben und Kostenaufschlüsselung, farbigem Kostenbalken, Mengenstaffel und fünf Farbthemen (Violett, Blau, Grün, edles Weiß, neutrales Dunkel); ähnlich einer Kostenrechnung für Etsy- oder eBay-Verkäufer.">
+<meta name="claude:search" content="Preiskalkulator für 3D-Drucke. Man gibt Filamentpreis, Gewicht, Druckzeit, Strompreis und Aufschläge ein und erhält Selbstkosten, Verkaufspreis und Gewinn. Dunkle Smart-Home-Wandpanel-Optik mit Farbverlauf, abgerundeten Karten und Pillen-Zeilen für Eingaben und Kostenaufschlüsselung, farbigem Kostenbalken, Mengenstaffel und neun Farbthemen (Violett, Blau, Grün, edles Weiß, neutrales Dunkel, Sonnenuntergang, Rot, Gold, Rosa); ähnlich einer Kostenrechnung für Etsy- oder eBay-Verkäufer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f6f4;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--bd:#dcdcd6;--ac:#0a7d5a;--acbg:#e3f4ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -104,11 +104,49 @@ body[data-th='dunkel'] .chk input{accent-color:#bbb}
 @media (min-width:1800px){main{padding:24px 48px;gap:20px}}
 @media (min-width:700px){main>.card:nth-child(2){grid-column:1/-1}}
 @media (min-width:1000px){main{grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto auto}main>.card:nth-child(2){grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:48px}main>.card:nth-child(2) h2{grid-column:1/-1}main>.card:nth-child(2) .price{font-size:64px}main>.card:nth-child(2) .sub{text-align:right;font-size:17px}main>.card:nth-child(3){grid-column:1;grid-row:3}main>.card:nth-child(4){grid-column:2;grid-row:3}main>.card:nth-child(5){grid-column:3;grid-row:3}}
+.themes button[data-t=sonne]{background:linear-gradient(135deg,#ff9a3c,#dc3a6e)}
+.themes button[data-t=rot]{background:linear-gradient(135deg,#e03a3a,#6e1a24)}
+.themes button[data-t=gold]{background:linear-gradient(135deg,#d9b25a,#3a2f14)}
+.themes button[data-t=rosa]{background:linear-gradient(135deg,#f06ab0,#7a3aa8)}
+body[data-th='sonne']{background:radial-gradient(ellipse at 10% 15%,rgba(255,140,40,.5),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(220,50,110,.5),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(120,30,120,.55),transparent 55%),#2a0f2e;background-attachment:fixed}
+body[data-th='sonne'] .big{background:linear-gradient(135deg,#ff9a3c,#ff4f6d);border-color:#ffc08a;box-shadow:0 0 18px rgba(255,110,80,.4)}
+body[data-th='sonne'] .row[style]{background:#c2255c}
+body[data-th='sonne'] input:focus,body[data-th='sonne'] select:focus{outline-color:#ff9a3c}
+body[data-th='rot']{background:radial-gradient(ellipse at 10% 15%,rgba(200,40,50,.55),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(120,20,40,.5),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(60,10,30,.7),transparent 55%),#1a0a10;background-attachment:fixed}
+body[data-th='rot'] .big{background:linear-gradient(135deg,#e03a3a,#a8202a);border-color:#ff8a8a;box-shadow:0 0 18px rgba(224,58,58,.35)}
+body[data-th='rot'] .row[style]{background:#a8202a}
+body[data-th='rot'] input:focus,body[data-th='rot'] select:focus{outline-color:#ff6b6b}
+body[data-th='gold']{background:radial-gradient(ellipse at 50% 0%,rgba(190,150,60,.28),transparent 55%),#0e0d0b;background-attachment:fixed}
+body[data-th='gold'] .card{background:rgba(30,26,20,.75);border-color:rgba(217,178,90,.2)}
+body[data-th='gold'] .big{background:linear-gradient(135deg,#e2bd6a,#b08a34);border-color:#f0d48f;box-shadow:0 0 18px rgba(217,178,90,.3)}
+body[data-th='gold'] .big h2,body[data-th='gold'] .price,body[data-th='gold'] .sub{color:#1a1409}
+body[data-th='gold'] .big h2::after{background:rgba(0,0,0,.18)}
+body[data-th='gold'] .row[style]{background:#7a5c1c}
+body[data-th='gold'] input:focus,body[data-th='gold'] select:focus{outline-color:#d9b25a}
+body[data-th='rosa']{background:radial-gradient(ellipse at 10% 15%,rgba(240,100,170,.5),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(150,90,220,.45),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(90,30,110,.6),transparent 55%),#25102e;background-attachment:fixed}
+body[data-th='rosa'] .big{background:linear-gradient(135deg,#f06ab0,#c0409a);border-color:#ffb0dc;box-shadow:0 0 18px rgba(240,106,176,.35)}
+body[data-th='rosa'] .row[style]{background:#a83385}
+body[data-th='rosa'] input:focus,body[data-th='rosa'] select:focus{outline-color:#f06ab0}
+.bar{padding:16px 4px 20px}
+.bar .ic{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:28px}
+h1{font-size:30px;font-weight:700;letter-spacing:.01em;line-height:1.1;color:#fff;background:linear-gradient(90deg,var(--t1,#fff),var(--t2,#ffd6b0));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:5px}
+body[data-th='blau']{--t2:#a8dcff}
+body[data-th='gruen']{--t2:#b8f0d0}
+body[data-th='sonne']{--t2:#ffc0a0}
+body[data-th='rot']{--t2:#ffb0b0}
+body[data-th='gold']{--t2:#f0d48f}
+body[data-th='rosa']{--t2:#ffc0e4}
+body[data-th='dunkel']{--t2:#bbb}
+body[data-th='weiss']{--t1:#1d1d1b;--t2:#8a6d2f}
+body[data-th='weiss'] .tag{color:#6b675f}
+body[data-th='weiss'] .bar .ic{background:#fff;border-color:#e4e0d8}
+@media (max-width:520px){h1{font-size:23px}.bar .ic{width:44px;height:44px;font-size:24px}.tag{font-size:11px;letter-spacing:.1em}}
 </style>
 </head>
-<body>
+<body data-th="gold">
 <main>
-<div class="bar"><span class="ic">🖨️</span><h1>3D-Druck Kalkulator</h1><div class="themes" id="themes"><button data-t="violett" title="Violett"></button><button data-t="blau" title="Blau"></button><button data-t="gruen" title="Grün"></button><button data-t="weiss" title="Weiß"></button><button data-t="dunkel" title="Dunkel"></button></div></div>
+<div class="bar"><span class="ic">🖨️</span><div class="ttl"><h1>3D-Druck Kalkulator</h1><div class="tag">Preise berechnen · Gewinn sichern</div></div><div class="themes" id="themes"><button data-t="dunkel" title="Schwarz"></button><button data-t="weiss" title="Weiß"></button><button data-t="violett" title="Violett"></button><button data-t="blau" title="Blau"></button><button data-t="gruen" title="Grün"></button><button data-t="sonne" title="Sonnenuntergang"></button><button data-t="rot" title="Rot"></button><button data-t="gold" title="Gold"></button><button data-t="rosa" title="Rosa"></button></div></div>
 
 <div class="card big">
  <h2>🏷️ Verkaufspreis pro Stück</h2>
