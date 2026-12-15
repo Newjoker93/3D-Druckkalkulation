@@ -6,20 +6,24 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 
 - Berechnung von Filament-, Strom- und Geräteverschleißkosten
 - Materialauswahl (PLA, PETG/TPU, ABS/ASA, PC/PA/CF), die die typische Druckerleistung voreinstellt
-- Nachbearbeitung zum eigenen Stundenlohn, Verpackung und Rücklage für Fehldrucke
+- Nachbearbeitung zum eigenen Stundenlohn, Rüstzeit pro Auftrag, Verpackung und Rücklage für Fehldrucke
 - Versandkosten, prozentuale und feste Plattformgebühren, monatliche Fixkosten
 - Wunschmarge als Prozentsatz vom Verkaufspreis
 - Optionale Mehrwertsteuer (für Nicht-Kleinunternehmer)
-- Aufschlüsselung aller Kosten pro Stück
-- Eigene Einstellungen werden im Browser gespeichert
-- Dunkles Design im Stil eines Smart-Home-Wandpanels, mobil und am PC nutzbar
+- Kostenaufschlüsselung pro Stück mit Symbolen und einem farbigen Kostenbalken
+- Gewinnanzeige mit Ampelfarben je nach Marge
+- Mengenrabatt-Tabelle für 1, 5, 10 und 25 Stück
+- Fünf Farbthemen: Violett, Blau, Grün, edles Weiß und neutrales Dunkel
+- Eigene Einstellungen und Farbthema werden im Browser gespeichert
+- Mobil und am PC nutzbar, auf breiten Bildschirmen mit mehreren Spalten nebeneinander
 
 ## Benutzung
 
 1. Datei `index.html` im Browser öffnen (Doppelklick genügt, oder über GitHub Pages).
 2. Unter **Deine Einstellungen** Filamentpreis, Strompreis, Material/Leistung, Stundenlohn und weitere Kosten eintragen.
 3. Unter **Das Teil** Gewicht, Support-/Purge-Abfall, Druckzeit, Stückzahl und Nachbearbeitungszeit eingeben.
-4. Den Verkaufspreis oben und die Aufschlüsselung unter **Kosten pro Stück** ablesen.
+4. Den Verkaufspreis oben, die Aufschlüsselung unter **Kosten pro Stück** und die Rabattpreise unter **Mengenrabatt** ablesen.
+5. Oben rechts über die Farbpunkte das gewünschte Farbthema wählen.
 
 Auf dem iPhone: In Safari auf das Teilen-Symbol tippen und „Zum Home-Bildschirm" wählen, dann startet der Kalkulator wie eine App.
 
@@ -54,6 +58,8 @@ Auf dem iPhone: In Safari auf das Teilen-Symbol tippen und „Zum Home-Bildschir
 | Feste Plattformgebühr pro Bestellung (€) | Feste Gebühr je Bestellung | 0 |
 | Fixkosten pro Monat (€) | Software, Versicherung und Ähnliches | 0 |
 | Verkaufte Teile pro Monat | Verteilt die Fixkosten auf die Teile | 50 |
+| Rabatt ab 5 / 10 / 25 Stück (%) | Mengenrabatt für die Rabatt-Tabelle | 5 / 10 / 15 |
+| Rüstzeit pro Auftrag (Min.) | Aufwand je Bestellung (Platte vorbereiten, Datei laden), wird auf die Stückzahl verteilt | 10 |
 
 Zwei Schalter steuern außerdem:
 
@@ -85,8 +91,10 @@ Basiskosten        = Material + Strom + Verschleiß + Arbeit + Verpackung
 Fehldruck-Rücklage = Basiskosten × Fehldruckquote
 Fixkostenanteil    = Fixkosten pro Monat / Verkaufte Teile pro Monat
 Versandanteil      = Versand / Stückzahl          (nur wenn du den Versand trägst)
+Rüstzeit-Anteil    = Rüstzeit(min) / 60 × Stundenlohn / Stückzahl
 
-Selbstkosten       = Basiskosten + Fehldruck-Rücklage + Fixkostenanteil + Versandanteil
+Selbstkosten       = Basiskosten + Fehldruck-Rücklage + Fixkostenanteil
+                     + Versandanteil + Rüstzeit-Anteil
 Feste Gebühr/Stück = Feste Plattformgebühr / Stückzahl
 
 Netto-Preis        = (Selbstkosten + Feste Gebühr/Stück) / (1 − Marge − Plattformgebühr%)
@@ -97,9 +105,41 @@ Verkaufspreis      = Netto-Preis                    (mit MwSt.: Netto-Preis × (
 
 Marge und prozentuale Plattformgebühr beziehen sich auf den Verkaufspreis, nicht auf die Selbstkosten. Ergeben beide zusammen 100 % oder mehr, zeigt der Kalkulator „Marge zu hoch". Der Versand, den du dem Kunden berechnest, wird nicht mit MwSt. aufgeschlagen, gib ihn deshalb brutto ein.
 
+### Beispiel mit den Startwerten
+
+Ein Teil mit 50 g, 10 g Abfall und 3 Stunden Druckzeit, 1 Stück:
+
+- Filament 1,20 €, Strom 0,25 €, Verschleiß 0,90 €, Nachbearbeitung 2,50 €, Verpackung 0,50 € ergeben 5,35 € Basiskosten
+- plus 10 % Fehldruck-Rücklage (0,54 €) und Rüstzeit-Anteil (2,50 €) ergeben rund 8,39 € Selbstkosten
+- bei 30 % Marge ergibt das einen Verkaufspreis von rund 11,98 € und einen Gewinn von rund 3,59 €
+
+### Mengenrabatt
+
+Die Tabelle berechnet für 1, 5, 10 und 25 Stück neu, wie sich Versand-, Rüstzeit- und feste Gebührenanteile auf die Menge verteilen. Auf den Netto-Preis wird dann der eingestellte Rabatt angewendet. Der Gewinn pro Stück ist der rabattierte Preis abzüglich Plattformgebühr und Selbstkosten, so siehst du, wie weit du mit dem Rabatt heruntergehen kannst. Wird die MwSt. aufgeschlagen, zeigt die Tabelle den Preis inklusive MwSt., der Gewinn bleibt netto.
+
+## Gewinnanzeige und Kostenbalken
+
+Die Zeile **Gewinn** in der Kostenliste ändert ihre Farbe nach der tatsächlichen Marge (Gewinn geteilt durch Netto-Preis):
+
+| Marge | Farbe |
+|---|---|
+| ab 25 % | grün |
+| ab 10 % | orange |
+| darunter | rot |
+
+Im Thema „Dunkel" ist die Zeile bewusst grau. Der Kostenbalken zeigt den Anteil von Filament (orange), Strom (gelb), Arbeit und Geräte (blau) sowie Sonstiges (pink) an den Selbstkosten.
+
+## Farbthemen
+
+Oben rechts wählst du zwischen Violett (Standard), Blau, Grün, edlem Weiß und neutralem Dunkel. Die Wahl wird im Browser gespeichert.
+
+## Layout
+
+Das Layout passt sich der Fensterbreite an: eine Spalte auf dem Handy, zwei Spalten ab etwa 700 Pixel, drei ab 1000 Pixel und vier ab 1300 Pixel (Verkaufspreis, Das Teil, Deine Einstellungen, Kosten).
+
 ## Datenspeicherung
 
-Alle Einstellungen werden im `localStorage` deines Browsers unter dem Schlüssel `druckkalk-v1` gespeichert. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
+Alle Einstellungen werden im `localStorage` deines Browsers unter dem Schlüssel `druckkalk-v1` gespeichert, das Farbthema unter `druckkalk-th`. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
 
 ## Veröffentlichung mit GitHub Pages
 
@@ -116,4 +156,6 @@ Dieses Programm ersetzt keine Steuer- oder Rechtsberatung. Bitte prüfe diese Pu
 - Viele Modelle von Plattformen wie Printables oder Thingiverse sind nur für nichtkommerzielle Nutzung freigegeben. Verkaufe nur eigene Designs oder Modelle mit passender Lizenz, und achte auf Marken- und Urheberrechte.
 - Für Online-Verkäufe gelten Impressum, Widerrufsbelehrung und Produktsicherheitsvorgaben (GPSR). Bei Verpackungen kommt die Registrierung bei LUCID dazu.
 
+## Lizenz
 
+[Hier die gewählte Lizenz eintragen, z. B. MIT. Die Lizenzdatei `LICENSE` im Repository ablegen.]
