@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>3D-Druck Kalkulator</title>
+<meta name="claude:search" content="Preiskalkulator für 3D-Drucke. Man gibt Filamentpreis, Gewicht, Druckzeit, Strompreis und Aufschläge ein und erhält Selbstkosten, Verkaufspreis und Gewinn. Dunkle Smart-Home-Wandpanel-Optik mit Farbverlauf, abgerundeten Karten und Pillen-Zeilen für Eingaben und Kostenaufschlüsselung, farbigem Kostenbalken, Mengenstaffel und neun Farbthemen (Violett, Blau, Grün, edles Weiß, neutrales Dunkel, Sonnenuntergang, Rot, Gold, Rosa) sowie acht Sprachen (Deutsch, Englisch, Französisch, Niederländisch, Polnisch, Tschechisch, Dänisch, Italienisch) und wählbarer Währung (EUR, USD, GBP, CHF, PLN, CZK, DKK, SEK, NOK) und automatischer Kursanpassung (EZB-Wechselkurse), Produktliste, mehreren Filamenten, Import von 3MF- und G-Code-Dateien und Preisrundung; ähnlich einer Kostenrechnung für Etsy- oder eBay-Verkäufer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--bd:#dcdcd6;--ac:#0a7d5a;--acbg:#e3f4ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1e1e1c;--tx:#efefea;--mu:#9a9a92;--bd:#34342f;--ac:#3ecf9f;--acbg:#16322a}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1e1e1c;--tx:#efefea;--mu:#9a9a92;--bd:#34342f;--ac:#3ecf9f;--acbg:#16322a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 14px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:13px;color:var(--mu)}
+select{width:100%;margin-top:4px;padding:10px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+input{width:100%;margin-top:4px;padding:10px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.row span:last-child{font-variant-numeric:tabular-nums}
+.big{background:var(--acbg);border-color:var(--ac)}
+.price{font-size:34px;font-weight:700;color:var(--ac)}
+.sub{color:var(--mu);font-size:14px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px;color:var(--tx)}
+.chk input{width:auto;margin:0}
+:root:root:root{--bg:#141a2b;--card:#141c2d;--tx:#fff;--mu:rgba(255,255,255,.65);--bd:rgba(255,255,255,.08);--ac:#ff7a1a;--acbg:#ff7a1a;color-scheme:dark}
+html{background:none}
+body{min-height:100vh;font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 10% 15%,rgba(30,140,150,.55),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(200,60,70,.5),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(110,40,170,.55),transparent 55%),#1a1040;background-attachment:fixed}
+.bar{display:flex;align-items:center;gap:16px;padding:10px 4px 16px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.12)}
+.bar .ic{font-size:22px}
+h1{font-size:20px;font-weight:500;margin:0}
+.card{background:rgba(20,28,45,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:16px}
+h2{display:flex;align-items:center;gap:12px;color:#fff;font-size:15px;font-weight:700;text-transform:none;letter-spacing:0;margin:0 0 14px}
+h2::after{content:"";flex:1;height:8px;border-radius:4px;background:rgba(0,0,0,.35)}
+label{color:rgba(255,255,255,.65)}
+input,select{background:rgba(0,0,0,.35);border:0;border-radius:999px;padding:12px 16px;color:#fff}
+input:focus,select:focus{outline:2px solid #ff7a1a}
+.chk{background:rgba(0,0,0,.35);border-radius:999px;padding:12px 16px;color:#fff}
+.chk input{accent-color:#ff7a1a;width:18px;height:18px;padding:0}
+.big{background:linear-gradient(135deg,#ff7a1a,#ff5a1f);border:2px solid #ffa24d;box-shadow:0 0 18px rgba(255,122,26,.35)}
+.big h2::after{background:rgba(0,0,0,.25)}
+.price{font-size:54px;font-weight:700;color:#fff;line-height:1.1}
+.sub{color:rgba(255,255,255,.88)}
+.row{background:rgba(0,0,0,.35);border:0;border-radius:999px;padding:11px 18px;margin-bottom:8px;color:#fff}
+.row[style]{background:#0f78c8}
+@media (min-width:700px){main{max-width:1200px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}.bar{grid-column:1/-1}.card{margin-bottom:0}}
+@media (min-width:1000px){main{grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto 1fr}main>.card:nth-child(2){grid-column:1;grid-row:2}main>.card:nth-child(3){grid-column:2;grid-row:2}main>.card:nth-child(4){grid-column:3;grid-row:2/span 2}main>.card:nth-child(5){grid-column:1;grid-row:3}}
+@media (min-width:1300px){main{max-width:1600px;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto}main>.card:nth-child(2){grid-column:1;grid-row:2}main>.card:nth-child(3){grid-column:2;grid-row:2}main>.card:nth-child(4){grid-column:3;grid-row:2}main>.card:nth-child(5){grid-column:4;grid-row:2}}
+.ico{display:inline-flex;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.4);align-items:center;justify-content:center;font-style:normal;font-size:15px;margin-right:10px;flex:none}
+.row span:first-child{display:flex;align-items:center}
+.stk{display:flex;height:16px;border-radius:8px;overflow:hidden;background:rgba(0,0,0,.35);margin-bottom:8px}
+.stk span{height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:rgba(255,255,255,.8);margin-bottom:12px}
+.leg span{display:flex;align-items:center;gap:6px}
+.leg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.themes{margin-left:auto;display:flex;gap:10px}
+.themes button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.5);padding:0;cursor:pointer}
+.themes button[data-t=violett]{background:linear-gradient(135deg,#6b2a8f,#c8404f)}
+.themes button[data-t=blau]{background:linear-gradient(135deg,#2b6fd1,#1ab0c8)}
+.themes button[data-t=gruen]{background:linear-gradient(135deg,#1f8f5f,#6cc24a)}
+body[data-th='blau']{background:radial-gradient(ellipse at 10% 15%,rgba(40,120,220,.55),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(20,180,200,.45),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(30,60,160,.6),transparent 55%),#0b1633;background-attachment:fixed}
+body[data-th='blau'] .big{background:linear-gradient(135deg,#2b9bf0,#1d6fd1);border-color:#7cc3ff;box-shadow:0 0 18px rgba(43,155,240,.35)}
+body[data-th='gruen']{background:radial-gradient(ellipse at 10% 15%,rgba(20,150,110,.55),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(120,190,60,.4),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(15,90,70,.6),transparent 55%),#0a2a1f;background-attachment:fixed}
+body[data-th='gruen'] .big{background:linear-gradient(135deg,#1fb57a,#138a5c);border-color:#6fe0b0;box-shadow:0 0 18px rgba(31,181,122,.35)}
+.themes button[data-t=weiss]{background:linear-gradient(135deg,#fff,#d9d4c8)}
+.themes button[data-t=dunkel]{background:linear-gradient(135deg,#3a3a3a,#111)}
+body[data-th='weiss']{color:#1d1d1b;color-scheme:light;background:#f4f2ee}
+html:has(body[data-th='weiss']){background:#f4f2ee}
+body[data-th='weiss'] .bar{border-bottom-color:#e4e0d8}
+body[data-th='weiss'] .card{background:rgba(255,255,255,.92);border-color:#e4e0d8;box-shadow:0 2px 14px rgba(60,50,30,.06);backdrop-filter:none;-webkit-backdrop-filter:none}
+body[data-th='weiss'] h2{color:#1d1d1b}
+body[data-th='weiss'] h2::after{background:#e4e0d8}
+body[data-th='weiss'] label{color:#6b675f}
+body[data-th='weiss'] input,body[data-th='weiss'] select{background:#f1eee8;color:#1d1d1b}
+body[data-th='weiss'] input:focus,body[data-th='weiss'] select:focus{outline-color:#b8975a}
+body[data-th='weiss'] .chk{background:#f1eee8;color:#1d1d1b}
+body[data-th='weiss'] .chk input{accent-color:#1d1d1b}
+body[data-th='weiss'] .row{background:#f1eee8;color:#1d1d1b}
+body[data-th='weiss'] .row[style]{background:#1d1d1b;color:#fff}
+body[data-th='weiss'] .ico,body[data-th='weiss'] .stk{background:#e4e0d8}
+body[data-th='weiss'] .leg{color:#4a473f}
+body[data-th='weiss'] .big{background:#1d1d1b;border:1px solid #b8975a;box-shadow:none}
+body[data-th='weiss'] .big h2{color:#fff}
+body[data-th='weiss'] .big h2::after{background:rgba(255,255,255,.18)}
+body[data-th='weiss'] .price{color:#e6c88a}
+body[data-th='weiss'] .sub{color:rgba(255,255,255,.8)}
+body[data-th='weiss'] .themes button{border-color:rgba(0,0,0,.35)}
+body[data-th='dunkel']{background:#121212}
+html:has(body[data-th='dunkel']){background:#121212}
+body[data-th='dunkel'] .card{background:#1c1c1c;border-color:#2c2c2c;backdrop-filter:none;-webkit-backdrop-filter:none}
+body[data-th='dunkel'] input,body[data-th='dunkel'] select,body[data-th='dunkel'] .chk,body[data-th='dunkel'] .row{background:#0f0f0f}
+body[data-th='dunkel'] .row[style]{background:#333!important}
+body[data-th='dunkel'] .big{background:#262626;border:1px solid #3a3a3a;box-shadow:none}
+body[data-th='dunkel'] .big h2::after{background:rgba(255,255,255,.12)}
+body[data-th='dunkel'] input:focus,body[data-th='dunkel'] select:focus{outline-color:#888}
+body[data-th='dunkel'] .chk input{accent-color:#bbb}
+
+.bar{flex-wrap:wrap}
+@media (min-width:700px){main{max-width:none;width:100%;padding:20px 32px}}
+@media (min-width:1800px){main{padding:24px 48px;gap:20px}}
+@media (min-width:700px){main>.card:nth-child(2){grid-column:1/-1}}
+@media (min-width:1000px){main{grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto auto}main>.card:nth-child(2){grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:48px}main>.card:nth-child(2) h2{grid-column:1/-1}main>.card:nth-child(2) .price{font-size:64px}main>.card:nth-child(2) .sub{text-align:right;font-size:17px}main>.card:nth-child(3){grid-column:1;grid-row:3}main>.card:nth-child(4){grid-column:2;grid-row:3}main>.card:nth-child(5){grid-column:3;grid-row:3}}
+.themes button[data-t=sonne]{background:linear-gradient(135deg,#ff9a3c,#dc3a6e)}
+.themes button[data-t=rot]{background:linear-gradient(135deg,#e03a3a,#6e1a24)}
+.themes button[data-t=gold]{background:linear-gradient(135deg,#d9b25a,#3a2f14)}
+.themes button[data-t=rosa]{background:linear-gradient(135deg,#f06ab0,#7a3aa8)}
+body[data-th='sonne']{background:radial-gradient(ellipse at 10% 15%,rgba(255,140,40,.5),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(220,50,110,.5),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(120,30,120,.55),transparent 55%),#2a0f2e;background-attachment:fixed}
+body[data-th='sonne'] .big{background:linear-gradient(135deg,#ff9a3c,#ff4f6d);border-color:#ffc08a;box-shadow:0 0 18px rgba(255,110,80,.4)}
+body[data-th='sonne'] .row[style]{background:#c2255c}
+body[data-th='sonne'] input:focus,body[data-th='sonne'] select:focus{outline-color:#ff9a3c}
+body[data-th='rot']{background:radial-gradient(ellipse at 10% 15%,rgba(200,40,50,.55),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(120,20,40,.5),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(60,10,30,.7),transparent 55%),#1a0a10;background-attachment:fixed}
+body[data-th='rot'] .big{background:linear-gradient(135deg,#e03a3a,#a8202a);border-color:#ff8a8a;box-shadow:0 0 18px rgba(224,58,58,.35)}
+body[data-th='rot'] .row[style]{background:#a8202a}
+body[data-th='rot'] input:focus,body[data-th='rot'] select:focus{outline-color:#ff6b6b}
+body[data-th='gold']{background:radial-gradient(ellipse at 50% 0%,rgba(190,150,60,.28),transparent 55%),#0e0d0b;background-attachment:fixed}
+body[data-th='gold'] .card{background:rgba(30,26,20,.75);border-color:rgba(217,178,90,.2)}
+body[data-th='gold'] .big{background:linear-gradient(135deg,#e2bd6a,#b08a34);border-color:#f0d48f;box-shadow:0 0 18px rgba(217,178,90,.3)}
+body[data-th='gold'] .big h2,body[data-th='gold'] .price,body[data-th='gold'] .sub{color:#1a1409}
+body[data-th='gold'] .big h2::after{background:rgba(0,0,0,.18)}
+body[data-th='gold'] .row[style]{background:#7a5c1c}
+body[data-th='gold'] input:focus,body[data-th='gold'] select:focus{outline-color:#d9b25a}
+body[data-th='rosa']{background:radial-gradient(ellipse at 10% 15%,rgba(240,100,170,.5),transparent 45%),radial-gradient(ellipse at 90% 20%,rgba(150,90,220,.45),transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(90,30,110,.6),transparent 55%),#25102e;background-attachment:fixed}
+body[data-th='rosa'] .big{background:linear-gradient(135deg,#f06ab0,#c0409a);border-color:#ffb0dc;box-shadow:0 0 18px rgba(240,106,176,.35)}
+body[data-th='rosa'] .row[style]{background:#a83385}
+body[data-th='rosa'] input:focus,body[data-th='rosa'] select:focus{outline-color:#f06ab0}
+.bar{padding:16px 4px 20px}
+.bar .ic{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:28px}
+h1{font-size:30px;font-weight:700;letter-spacing:.01em;line-height:1.1;color:#fff;background:linear-gradient(90deg,var(--t1,#fff),var(--t2,#ffd6b0));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:5px}
+body[data-th='blau']{--t2:#a8dcff}
+body[data-th='gruen']{--t2:#b8f0d0}
+body[data-th='sonne']{--t2:#ffc0a0}
+body[data-th='rot']{--t2:#ffb0b0}
+body[data-th='gold']{--t2:#f0d48f}
+body[data-th='rosa']{--t2:#ffc0e4}
+body[data-th='dunkel']{--t2:#bbb}
+body[data-th='weiss']{--t1:#1d1d1b;--t2:#8a6d2f}
+body[data-th='weiss'] .tag{color:#6b675f}
+body[data-th='weiss'] .bar .ic{background:#fff;border-color:#e4e0d8}
+@media (max-width:520px){h1{font-size:23px}.bar .ic{width:44px;height:44px;font-size:24px}.tag{font-size:11px;letter-spacing:.1em}}
+.themes select{width:auto;margin:0;padding:4px 12px;font-size:13px;border-radius:999px}
+.themes{flex-wrap:wrap;max-width:100%}
+.g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.card,main{min-width:0}
+@media (max-width:700px){html,body{overflow-x:hidden}.themes{flex-basis:100%;margin-left:0;gap:8px}.themes button{width:24px;height:24px}}
+.ctrl{display:flex;gap:10px;flex-basis:100%;margin-top:2px}
+.ctrl select{width:auto;flex:1 1 0;max-width:190px;margin:0;padding:8px 14px;font-size:14px;border-radius:999px}
+.themes{flex-basis:100%;margin-left:0;justify-content:flex-start}
+.rate{flex-basis:100%;font-size:12px;color:rgba(255,255,255,.6)}
+.rate:empty{display:none}
+body[data-th='weiss'] .rate{color:#6b675f}
+.g>label{display:flex;flex-direction:column;justify-content:flex-end}
+.g>label>input,.g>label>select{margin-top:6px}
+.g{align-items:stretch}
+.blk{grid-column:1/-1}
+.btn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;margin-top:8px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:8px}
+.frow button{background:rgba(0,0,0,.35);color:#fff;border:0;border-radius:999px;width:40px;font-size:18px;cursor:pointer}
+.file{display:block;text-align:center;padding:12px;border-radius:999px;background:rgba(0,0,0,.35);color:#fff!important;cursor:pointer;font-size:14px}
+.file input{display:none}
+#impmsg{font-size:13px;margin-top:6px}
+.prow2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:4px}
+.prow2 .btn{margin-top:0}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+.prow button{background:rgba(0,0,0,.35);color:#fff;border:0;border-radius:999px;padding:10px 16px;text-align:left;font-size:14px;cursor:pointer}
+.prow button.pd{width:40px;padding:10px 0;text-align:center}
+.prow small{opacity:.65;margin-left:8px}
+body[data-th='weiss'] .btn,body[data-th='weiss'] .frow button,body[data-th='weiss'] .prow button,body[data-th='weiss'] .file{background:#f1eee8;color:#1d1d1b!important;border-color:#e4e0d8}
+</style>
+</head>
+<body data-th="gold">
+<main>
+<div class="bar"><span class="ic">🖨️</span><div class="ttl"><h1>3D-Druck Kalkulator</h1><div class="tag">Preise berechnen · Gewinn sichern</div></div><div class="ctrl"><select id="lang" title="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="da">Dansk</option><option value="it">Italiano</option></select><select id="cur" title="Währung / Currency"><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="GBP">GBP £</option><option value="CHF">CHF</option><option value="PLN">PLN zł</option><option value="CZK">CZK Kč</option><option value="DKK">DKK kr</option><option value="SEK">SEK kr</option><option value="NOK">NOK kr</option></select></div><div class="rate" id="rate"></div><div class="themes" id="themes"><button data-t="dunkel" title="Schwarz"></button><button data-t="weiss" title="Weiß"></button><button data-t="violett" title="Violett"></button><button data-t="blau" title="Blau"></button><button data-t="gruen" title="Grün"></button><button data-t="sonne" title="Sonnenuntergang"></button><button data-t="rot" title="Rot"></button><button data-t="gold" title="Gold"></button><button data-t="rosa" title="Rosa"></button></div></div>
+
+<div class="card big">
+ <h2>🏷️ Verkaufspreis pro Stück</h2>
+ <div class="price" id="price">–</div>
+ <div class="sub" id="psub"></div>
+</div>
+
+<div class="card">
+ <h2>🧩 Das Teil</h2>
+ <div class="g">
+  <label>Gewicht Teil (g)<input id="gew" type="number" inputmode="decimal" value="50"></label>
+  <label>Support/Purge-Abfall (g)<input id="abf" type="number" inputmode="decimal" value="10"></label>
+  <label>Druckzeit Stunden<input id="h" type="number" inputmode="decimal" value="3"></label>
+  <label>Minuten<input id="m" type="number" inputmode="decimal" value="0"></label>
+  <label>Stückzahl<input id="qty" type="number" inputmode="decimal" value="1"></label>
+  <label>Nachbearbeitung (Min.)<input id="nach" type="number" inputmode="decimal" value="10"></label>
+  <div class="blk"><label>Weitere Filamente (Mehrfarbdruck)</label><div id="fils"></div><button type="button" class="btn" id="addfil">+ Filament</button></div>
+  <div class="blk"><label class="file">📂 Slicer-Datei laden (3MF / G-Code)<input type="file" id="imp" accept=".3mf,.gcode,.gco,.txt"></label><div class="sub" id="impmsg"></div></div>
+  <div class="blk"><label>Gespeicherte Produkte (zum Laden antippen)</label><div class="prow2"><input id="pname" type="text"><button type="button" class="btn" id="psave">Speichern</button></div><div id="plist"></div></div>
+ </div>
+</div>
+
+<div class="card">
+ <h2>⚙️ Deine Einstellungen (werden gespeichert)</h2>
+ <div class="g">
+  <label>Filament (€/kg)<input id="fil" type="number" inputmode="decimal" value="20"></label>
+  <label>Strom (€/kWh)<input id="kwh" type="number" inputmode="decimal" value="0.35"></label>
+  <label>Material<select id="mat"><option value="pla">PLA (240 W)</option><option value="petg">PETG/TPU (≈300 W)</option><option value="abs">ABS/ASA (≈450 W)</option><option value="pc">PC/PA/CF (540 W)</option><option value="custom">Eigener Wert</option></select></label>
+  <label>Ø Leistung Drucker (W)<input id="w" type="number" inputmode="decimal" value="240"></label>
+  <label>Verschleiß Drucker (€/h)<input id="ver" type="number" inputmode="decimal" value="0.30"></label>
+  <label>Stundenlohn (€/h)<input id="lohn" type="number" inputmode="decimal" value="15"></label>
+  <label>Verpackung/Sonstiges (€)<input id="pack" type="number" inputmode="decimal" value="0.50"></label>
+  <label>Fehldruckquote (%)<input id="fehl" type="number" inputmode="decimal" value="10"></label>
+  <label>Gewinnmarge (% vom Preis)<input id="mar" type="number" inputmode="decimal" value="30"></label>
+  <label>Plattformgebühr (%)<input id="gebuehr" type="number" inputmode="decimal" value="0"></label>
+  <label>MwSt. (%)<input id="mwst" type="number" inputmode="decimal" value="19"></label>
+  <label>Versand pro Bestellung (€, brutto)<input id="vers" type="number" inputmode="decimal" value="4.99"></label>
+  <label>Feste Plattformgebühr pro Bestellung (€)<input id="gfix" type="number" inputmode="decimal" value="0"></label>
+  <label>Fixkosten pro Monat (€)<input id="fixm" type="number" inputmode="decimal" value="0"></label>
+  <label>Verkaufte Teile pro Monat<input id="fixn" type="number" inputmode="decimal" value="50"></label>
+  <label>Rabatt ab 5 Stück (%)<input id="rab5" type="number" inputmode="decimal" value="5"></label>
+  <label>Rabatt ab 10 Stück (%)<input id="rab10" type="number" inputmode="decimal" value="10"></label>
+  <label>Rabatt ab 25 Stück (%)<input id="rab25" type="number" inputmode="decimal" value="15"></label>
+  <label>Rüstzeit pro Auftrag (Min.)<input id="rust" type="number" inputmode="decimal" value="10"></label>
+  <label>Preis runden<select id="rnd"><option value="0">Aus</option><option value="0.1">→ 0,10</option><option value="0.5">→ 0,50</option><option value="1">→ 1,00</option><option value="x9">→ x,90</option></select></label>
+ </div>
+ <label class="chk"><input id="mwstOn" type="checkbox"> MwSt. aufschlagen (nicht Kleinunternehmer)</label>
+ <label class="chk"><input id="versOn" type="checkbox" checked> Versand dem Kunden berechnen (sonst trage ich ihn)</label>
+</div>
+
+<div class="card">
+ <h2>📊 Kosten pro Stück</h2>
+ <div id="bar"></div>
+ <div id="rows"></div>
+ <h2 style="margin-top:20px">📈 Mengenrabatt</h2>
+ <div id="tier"></div>
+</div>
+</main>
+<script>
+var ids=["gew","abf","h","m","qty","nach","fil","kwh","w","ver","lohn","pack","fehl","mar","gebuehr","mwst","mat","vers","gfix","fixm","fixn","rab5","rab10","rab25","rust","rnd"];
+var MAT={pla:240,petg:300,abs:450,pc:540};
+var LAST={};
+var IC={"Filament":"🧵","Strom":"⚡","Geräteverschleiß":"🔧","Nachbearbeitung":"✋","Verpackung/Sonstiges":"📦","Fehldruck-Rücklage":"⚠️","Fixkosten-Anteil":"🏢","Versand":"🚚","Rüstzeit-Anteil":"⏱️","Selbstkosten":"🧮","Plattformgebühr":"💳","Gewinn":"💰","MwSt.":"🏛️"};
+var KEY="druckkalk-v1";
+function $(i){return document.getElementById(i)}
+function n(i){var v=parseFloat(String($(i).value).replace(",","."));return isNaN(v)?0:v}
+function eur(x){return x.toLocaleString(LOC[LANG]||"de-DE",{style:"currency",currency:CUR})}
+function load(){try{var s=localStorage.getItem(KEY);if(!s)return;var o=JSON.parse(s);ids.forEach(function(i){if(o[i]!==undefined)$(i).value=o[i]});$("mwstOn").checked=!!o.mwstOn;$("versOn").checked=o.versOn!==false;if(o.eur)MONEY.forEach(function(i){if(o.eur[i]!==undefined)$(i).dataset.eur=o.eur[i]});if(o.fil)FIL=o.fil}catch(e){}}
+function save(){try{var o={};ids.forEach(function(i){o[i]=$(i).value});o.mwstOn=$("mwstOn").checked;o.versOn=$("versOn").checked;o.eur={};MONEY.forEach(function(i){o.eur[i]=$(i).dataset.eur});o.fil=FIL;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function calc(){
+ var hours=n("h")+n("m")/60;
+ var material=(n("gew")+n("abf"))/1000*n("fil")+filExtra();
+ var strom=hours*n("w")/1000*n("kwh");
+ var verschl=hours*n("ver");
+ var arbeit=n("nach")/60*n("lohn");
+ var pack=n("pack");
+ var basis=material+strom+verschl+arbeit+pack;
+ var fehl=basis*n("fehl")/100;
+ var q=n("qty")||1;
+ var fix=n("fixn")>0?n("fixm")/n("fixn"):0;
+ var vt=$("versOn").checked?n("vers"):0;
+ var versK=$("versOn").checked?0:n("vers")/q;
+ var rustT=n("rust")/60*n("lohn"),rustK=rustT/q;
+ var kosten=basis+fehl+fix+versK+rustK;
+ var rate=n("mar")/100+n("gebuehr")/100;
+ var fixfee=n("gfix")/q;
+ var netto=rate<1?(kosten+fixfee)/(1-rate):0;
+ netto=rndP(netto);
+ var gebuehr=netto*n("gebuehr")/100+fixfee;
+ var gewinn=netto-gebuehr-kosten;
+ var brutto=$("mwstOn").checked?netto*(1+n("mwst")/100):netto;
+ LAST={m:material,s:strom,v:verschl,a:arbeit,p:pack,f:fehl,x:fix,vk:versK,rk:rustK,rt:rustT,k:kosten,g:gewinn,net:netto};
+ var q=n("qty")||1;
+ $("price").textContent=rate<1?eur(brutto):tr("Marge zu hoch");
+ $("psub").textContent=rate<1?(tr("Gewinn")+" "+eur(gewinn)+" "+tr("pro Stück")+" · "+eur(gewinn*q)+" "+tr("bei")+" "+q+" "+tr("Stück")+" · "+tr("Gesamt")+" "+eur(brutto*q)+(vt?" + "+eur(vt)+" "+tr("Versand"):"")):"";
+ var r=[["Filament",material],["Strom ("+hours.toFixed(2)+" h)",strom],["Geräteverschleiß",verschl],["Nachbearbeitung",arbeit],["Verpackung/Sonstiges",pack],["Fehldruck-Rücklage",fehl],["Fixkosten-Anteil",fix],["Versand (Anteil)",versK],["Rüstzeit-Anteil",rustK],["Selbstkosten",kosten],["Plattformgebühr",gebuehr],["Gewinn",gewinn]];
+ if($("mwstOn").checked)r.push(["MwSt.",brutto-netto]);
+ $("rows").innerHTML=r.map(function(x){var b=(x[0]=="Selbstkosten"||x[0]=="Gewinn")?" style=\"font-weight:700\"":"";return "<div class=\"row\""+b+"><span><i class=\"ico\">"+(IC[x[0].split(" (")[0]]||"•")+"</i>"+tr(x[0])+"</span><span>"+eur(x[1])+"</span></div>"}).join("");
+}
+function deco(){var L=LAST;if(!L||!(L.k>0))return;
+var segs=[["Filament",L.m,"#ff7a1a"],["Strom",L.s,"#ffc933"],["Arbeit &amp; Geräte",L.a+L.v+L.rk,"#2b9bf0"],["Sonstiges",L.p+L.f+L.x+L.vk,"#e0457b"]];
+var tot=segs.reduce(function(a,x){return a+x[1]},0)||1;
+$("bar").innerHTML="<div class='stk'>"+segs.map(function(x){return "<span style='width:"+(x[1]/tot*100)+"%;background:"+x[2]+"'></span>"}).join("")+"</div><div class='leg'>"+segs.map(function(x){return "<span><i style='background:"+x[2]+"'></i>"+tr(x[0])+" "+Math.round(x[1]/tot*100)+" %</span>"}).join("")+"</div>";
+var rs=$("rows").querySelectorAll(".row[style]");var gr=rs[rs.length-1];
+if(gr){var mr=L.net>0?L.g/L.net:0;gr.style.background=mr>=0.25?"#1f9d55":(mr>=0.1?"#ff7a1a":"#d93a3a")}
+var k0=L.k-L.vk-L.rk,rate=n("mar")/100+n("gebuehr")/100,vo=$("versOn").checked,mw=$("mwstOn").checked?1+n("mwst")/100:1;
+$("tier").innerHTML=rate>=1?"":[[1,0],[5,n("rab5")],[10,n("rab10")],[25,n("rab25")]].map(function(a){var q=a[0],d=a[1]/100,vk=vo?0:n("vers")/q,ff=n("gfix")/q,k=k0+vk+L.rt/q,net=rndP((k+ff)/(1-rate)*(1-d)),g=net-(net*n("gebuehr")/100+ff)-k;return "<div class='row'><span><i class='ico'>📦</i>"+q+" "+tr("Stück")+"</span><span>"+eur(net*mw)+(d?" (−"+a[1]+" %)":"")+" · "+tr("Gewinn")+" "+eur(g)+"</span></div>"}).join("")}
+var MONEY=["fil","kwh","ver","lohn","pack","vers","gfix","fixm"],RATES={EUR:1,USD:1.15,GBP:0.865,CHF:0.92,PLN:4.25,CZK:24.3,DKK:7.46,SEK:10.8,NOK:11.2},RINFO={live:false,date:""};
+var CUR="EUR",SYM="€",LANG="de",MAP={},NODES=[],LOC={de:"de-DE",en:"en-GB",fr:"fr-FR",nl:"nl-NL",pl:"pl-PL",cs:"cs-CZ",da:"da-DK",it:"it-IT"};
+var DEK=["Preise berechnen · Gewinn sichern","🏷️ Verkaufspreis pro Stück","🧩 Das Teil","⚙️ Deine Einstellungen (werden gespeichert)","📊 Kosten pro Stück","📈 Mengenrabatt","Gewicht Teil (g)","Support/Purge-Abfall (g)","Druckzeit Stunden","Minuten","Stückzahl","Nachbearbeitung (Min.)","Filament (€/kg)","Strom (€/kWh)","Material","Eigener Wert","Ø Leistung Drucker (W)","Verschleiß Drucker (€/h)","Stundenlohn (€/h)","Verpackung/Sonstiges (€)","Fehldruckquote (%)","Gewinnmarge (% vom Preis)","Plattformgebühr (%)","MwSt. (%)","Versand pro Bestellung (€, brutto)","Feste Plattformgebühr pro Bestellung (€)","Fixkosten pro Monat (€)","Verkaufte Teile pro Monat","Rabatt ab 5 Stück (%)","Rabatt ab 10 Stück (%)","Rabatt ab 25 Stück (%)","Rüstzeit pro Auftrag (Min.)","MwSt. aufschlagen (nicht Kleinunternehmer)","Versand dem Kunden berechnen (sonst trage ich ihn)","Filament","Strom","Geräteverschleiß","Nachbearbeitung","Verpackung/Sonstiges","Fehldruck-Rücklage","Fixkosten-Anteil","Versand (Anteil)","Rüstzeit-Anteil","Selbstkosten","Plattformgebühr","Gewinn","MwSt.","Arbeit &amp; Geräte","Sonstiges","Stück","pro Stück","bei","Gesamt","Versand","Marge zu hoch","3D-Druck Kalkulator","EZB-Kurs · Stand","Richtwert, nicht live","Weitere Filamente (Mehrfarbdruck)","Preis runden","Aus","📂 Slicer-Datei laden (3MF / G-Code)","Gespeicherte Produkte (zum Laden antippen)","Produktname","Speichern","Aus Datei übernommen","Keine Werte in der Datei gefunden","Noch keine Produkte gespeichert"];
+var T={
+en:["Calculate prices · Secure profit","🏷️ Selling price per piece","🧩 The part","⚙️ Your settings (saved)","📊 Costs per piece","📈 Volume discount","Part weight (g)","Support/purge waste (g)","Print time hours","Minutes","Quantity","Post-processing (min.)","Filament (€/kg)","Electricity (€/kWh)","Material","Custom value","Ø Printer power (W)","Printer wear (€/h)","Hourly wage (€/h)","Packaging/misc. (€)","Failed print rate (%)","Profit margin (% of price)","Platform fee (%)","VAT (%)","Shipping per order (€, gross)","Fixed platform fee per order (€)","Fixed costs per month (€)","Parts sold per month","Discount from 5 pieces (%)","Discount from 10 pieces (%)","Discount from 25 pieces (%)","Setup time per order (min.)","Add VAT (not small business)","Charge shipping to customer (otherwise I pay)","Filament","Electricity","Printer wear","Post-processing","Packaging/misc.","Failed print reserve","Fixed cost share","Shipping (share)","Setup time share","Total cost","Platform fee","Profit","VAT","Labor and equipment","Other","pcs","per piece","for","Total","Shipping","Margin too high","3D Print Calculator","ECB rate · as of","Estimate, not live","Additional filaments (multicolor)","Round price","Off","📂 Load slicer file (3MF / G-code)","Saved products (tap to load)","Product name","Save","Imported from file","No values found in file","No products saved yet"],
+fr:["Calculez les prix · Sécurisez le profit","🏷️ Prix de vente par pièce","🧩 La pièce","⚙️ Vos réglages (enregistrés)","📊 Coûts par pièce","📈 Remise de quantité","Poids de la pièce (g)","Déchets supports/purge (g)","Durée d'impression heures","Minutes","Quantité","Post-traitement (min.)","Filament (€/kg)","Électricité (€/kWh)","Matériau","Valeur personnalisée","Puissance moy. imprimante (W)","Usure imprimante (€/h)","Salaire horaire (€/h)","Emballage/divers (€)","Taux d'échec (%)","Marge bénéficiaire (% du prix)","Frais de plateforme (%)","TVA (%)","Expédition par commande (€, TTC)","Frais fixes de plateforme par commande (€)","Coûts fixes par mois (€)","Pièces vendues par mois","Remise à partir de 5 pièces (%)","Remise à partir de 10 pièces (%)","Remise à partir de 25 pièces (%)","Temps de préparation par commande (min.)","Ajouter la TVA (hors micro-entreprise)","Facturer l'expédition au client (sinon je paie)","Filament","Électricité","Usure de l'imprimante","Post-traitement","Emballage/divers","Réserve pour échecs","Part des coûts fixes","Expédition (part)","Part préparation","Coût de revient","Frais de plateforme","Bénéfice","TVA","Travail et machine","Divers","pcs","par pièce","pour","Total","Expédition","Marge trop élevée","Calculateur d'impression 3D","Taux BCE · au","Valeur indicative, hors ligne","Filaments supplémentaires (multicolore)","Arrondir le prix","Désactivé","📂 Charger un fichier slicer (3MF / G-code)","Produits enregistrés (toucher pour charger)","Nom du produit","Enregistrer","Importé depuis le fichier","Aucune valeur trouvée dans le fichier","Aucun produit enregistré"],
+nl:["Prijzen berekenen · Winst veiligstellen","🏷️ Verkoopprijs per stuk","🧩 Het onderdeel","⚙️ Jouw instellingen (opgeslagen)","📊 Kosten per stuk","📈 Kwantumkorting","Gewicht onderdeel (g)","Support-/purge-afval (g)","Printtijd uren","Minuten","Aantal","Nabewerking (min.)","Filament (€/kg)","Stroom (€/kWh)","Materiaal","Eigen waarde","Ø Vermogen printer (W)","Slijtage printer (€/u)","Uurloon (€/u)","Verpakking/overig (€)","Mislukte prints (%)","Winstmarge (% van prijs)","Platformkosten (%)","btw (%)","Verzending per bestelling (€, incl.)","Vaste platformkosten per bestelling (€)","Vaste kosten per maand (€)","Verkochte onderdelen per maand","Korting vanaf 5 stuks (%)","Korting vanaf 10 stuks (%)","Korting vanaf 25 stuks (%)","Insteltijd per opdracht (min.)","btw toevoegen (geen kleine ondernemer)","Verzending aan klant doorberekenen (anders betaal ik)","Filament","Stroom","Slijtage printer","Nabewerking","Verpakking/overig","Reserve mislukte prints","Aandeel vaste kosten","Verzending (aandeel)","Aandeel insteltijd","Kostprijs","Platformkosten","Winst","btw","Arbeid en machine","Overig","st.","per stuk","bij","Totaal","Verzending","Marge te hoog","3D-print calculator","ECB-koers · per","Richtwaarde, niet live","Extra filamenten (meerkleurig)","Prijs afronden","Uit","📂 Slicerbestand laden (3MF / G-code)","Opgeslagen producten (tik om te laden)","Productnaam","Opslaan","Uit bestand overgenomen","Geen waarden in bestand gevonden","Nog geen producten opgeslagen"],
+pl:["Oblicz ceny · Zabezpiecz zysk","🏷️ Cena sprzedaży za sztukę","🧩 Element","⚙️ Twoje ustawienia (zapisane)","📊 Koszty za sztukę","📈 Rabat ilościowy","Waga elementu (g)","Odpad podpór/purge (g)","Czas druku godziny","Minuty","Ilość","Obróbka końcowa (min.)","Filament (€/kg)","Prąd (€/kWh)","Materiał","Własna wartość","Śr. moc drukarki (W)","Zużycie drukarki (€/h)","Stawka godzinowa (€/h)","Opakowanie/inne (€)","Odsetek nieudanych wydruków (%)","Marża zysku (% ceny)","Prowizja platformy (%)","VAT (%)","Wysyłka za zamówienie (€, brutto)","Stała opłata platformy za zamówienie (€)","Koszty stałe miesięcznie (€)","Sprzedane sztuki miesięcznie","Rabat od 5 sztuk (%)","Rabat od 10 sztuk (%)","Rabat od 25 sztuk (%)","Czas przygotowania zlecenia (min.)","Doliczyć VAT (nie zwolniony z VAT)","Wysyłka płatna przez klienta (inaczej ja płaczę)","Filament","Prąd","Zużycie drukarki","Obróbka końcowa","Opakowanie/inne","Rezerwa na nieudane wydruki","Udział kosztów stałych","Wysyłka (udział)","Udział czasu przygotowania","Koszt własny","Prowizja platformy","Zysk","VAT","Praca i maszyna","Inne","szt.","za sztukę","przy","Razem","Wysyłka","Marża zbyt wysoka","Kalkulator druku 3D","Kurs EBC · stan na","Wartość orientacyjna, nie na żywo","Dodatkowe filamenty (wielokolorowe)","Zaokrąglij cenę","Wył.","📂 Wczytaj plik ze slicera (3MF / G-code)","Zapisane produkty (dotknij, aby wczytać)","Nazwa produktu","Zapisz","Zaimportowano z pliku","Nie znaleziono wartości w pliku","Brak zapisanych produktów"],
+cs:["Spočítejte ceny · Zajistěte zisk","🏷️ Prodejní cena za kus","🧩 Díl","⚙️ Vaše nastavení (uloženo)","📊 Náklady na kus","📈 Množstevní sleva","Hmotnost dílu (g)","Odpad podpěr/purge (g)","Doba tisku hodiny","Minuty","Počet kusů","Dokončování (min.)","Filament (€/kg)","Elektřina (€/kWh)","Materiál","Vlastní hodnota","Ø Příkon tiskárny (W)","Opotřebení tiskárny (€/h)","Hodinová mzda (€/h)","Balení/ostatní (€)","Míra neúspěšných tisků (%)","Ziskové rozpětí (% z ceny)","Poplatek platformy (%)","DPH (%)","Poštovné za objednávku (€, s DPH)","Pevný poplatek platformy za objednávku (€)","Fixní náklady měsíčně (€)","Prodané kusy měsíčně","Sleva od 5 kusů (%)","Sleva od 10 kusů (%)","Sleva od 25 kusů (%)","Doba přípravy zakázky (min.)","Připočítat DPH (nejsem neplátce)","Poštovné účtovat zákazníkovi (jinak platím já)","Filament","Elektřina","Opotřebení tiskárny","Dokončování","Balení/ostatní","Rezerva na neúspěšné tisky","Podíl fixních nákladů","Poštovné (podíl)","Podíl přípravy","Vlastní náklady","Poplatek platformy","Zisk","DPH","Práce a stroj","Ostatní","ks","za kus","při","Celkem","Poštovné","Rozpětí příliš vysoké","Kalkulačka 3D tisku","Kurz ECB · k","Orientační hodnota, ne živě","Další filamenty (vícebarevný tisk)","Zaokrouhlit cenu","Vyp.","📂 Načíst soubor ze sliceru (3MF / G-code)","Uložené produkty (klepnutím načíst)","Název produktu","Uložit","Převzato ze souboru","V souboru nebyly nalezeny hodnoty","Zatím žádné uložené produkty"],
+da:["Beregn priser · Sikr fortjenesten","🏷️ Salgspris pr. stk.","🧩 Delen","⚙️ Dine indstillinger (gemt)","📊 Omkostninger pr. stk.","📈 Mængderabat","Delens vægt (g)","Support-/purge-affald (g)","Printtid timer","Minutter","Antal","Efterbehandling (min.)","Filament (€/kg)","Strøm (€/kWh)","Materiale","Egen værdi","Ø Printerens effekt (W)","Printerslid (€/t)","Timeløn (€/t)","Emballage/andet (€)","Fejlprintrate (%)","Fortjenstmargen (% af pris)","Platformsgebyr (%)","Moms (%)","Forsendelse pr. ordre (€, inkl.)","Fast platformsgebyr pr. ordre (€)","Faste omkostninger pr. måned (€)","Solgte dele pr. måned","Rabat fra 5 stk. (%)","Rabat fra 10 stk. (%)","Rabat fra 25 stk. (%)","Opsætningstid pr. ordre (min.)","Læg moms til (ikke momsfritaget)","Fakturer forsendelse til kunden (ellers betaler jeg)","Filament","Strøm","Printerslid","Efterbehandling","Emballage/andet","Reserve til fejlprint","Andel faste omkostninger","Forsendelse (andel)","Andel opsætningstid","Kostpris","Platformsgebyr","Fortjeneste","Moms","Arbejde og maskine","Andet","stk.","pr. stk.","ved","I alt","Forsendelse","Margen er for høj","3D-print beregner","ECB-kurs · pr.","Vejledende værdi, ikke live","Ekstra filamenter (flerfarvet)","Afrund prisen","Fra","📂 Indlæs slicer-fil (3MF / G-code)","Gemte produkter (tryk for at indlæse)","Produktnavn","Gem","Importeret fra filen","Ingen værdier fundet i filen","Ingen gemte produkter endnu"],
+it:["Calcola i prezzi · Assicura il profitto","🏷️ Prezzo di vendita per pezzo","🧩 Il pezzo","⚙️ Le tue impostazioni (salvate)","📊 Costi per pezzo","📈 Sconto quantità","Peso del pezzo (g)","Scarto supporti/purge (g)","Tempo di stampa ore","Minuti","Quantità","Post-lavorazione (min.)","Filamento (€/kg)","Elettricità (€/kWh)","Materiale","Valore personalizzato","Potenza media stampante (W)","Usura stampante (€/h)","Paga oraria (€/h)","Imballaggio/altro (€)","Tasso di stampe fallite (%)","Margine di profitto (% del prezzo)","Commissione piattaforma (%)","IVA (%)","Spedizione per ordine (€, lordo)","Commissione fissa piattaforma per ordine (€)","Costi fissi al mese (€)","Pezzi venduti al mese","Sconto da 5 pezzi (%)","Sconto da 10 pezzi (%)","Sconto da 25 pezzi (%)","Tempo di preparazione per ordine (min.)","Aggiungi IVA (non forfettario)","Addebita la spedizione al cliente (altrimenti pago io)","Filamento","Elettricità","Usura stampante","Post-lavorazione","Imballaggio/altro","Riserva per stampe fallite","Quota costi fissi","Spedizione (quota)","Quota preparazione","Costo di produzione","Commissione piattaforma","Profitto","IVA","Lavoro e macchina","Altro","pz.","per pezzo","per","Totale","Spedizione","Margine troppo alto","Calcolatore stampa 3D","Cambio BCE · al","Valore indicativo, non live","Filamenti aggiuntivi (multicolore)","Arrotonda il prezzo","No","📂 Carica file dello slicer (3MF / G-code)","Prodotti salvati (tocca per caricare)","Nome del prodotto","Salva","Importato dal file","Nessun valore trovato nel file","Nessun prodotto salvato"]};
+function rate(c){return RATES[c]||1}
+function fmtM(id,v){var f=id==="kwh"?1e4:100;return String(Math.round(v*f)/f)}
+function syncBase(){MONEY.forEach(function(id){var e=$(id);if(e===document.activeElement||e.dataset.eur===undefined)e.dataset.eur=n(id)/rate(CUR)})}
+function applyMoney(){MONEY.forEach(function(id){var e=$(id);if(e.dataset.eur===undefined)e.dataset.eur=n(id)/rate(CUR);else if(e!==document.activeElement)e.value=fmtM(id,e.dataset.eur*rate(CUR))});if(window.renderFil&&!$("fils").contains(document.activeElement))renderFil()}
+function showRate(){var el=$("rate");if(!el)return;if(CUR==="EUR"){el.textContent="";return}var loc=LOC[LANG]||"de-DE",dt="";if(RINFO.live&&RINFO.date){try{dt=" "+new Date(RINFO.date+"T12:00:00").toLocaleDateString(loc,{dateStyle:"medium"})}catch(e){}}el.textContent="1 EUR = "+rate(CUR).toLocaleString(loc,{maximumFractionDigits:4})+" "+CUR+" · "+(RINFO.live?tr("EZB-Kurs · Stand")+dt:tr("Richtwert, nicht live"))}
+function parseRates(j){var r={},d="";if(j&&j.rates&&!Array.isArray(j.rates)){r=j.rates;d=j.date||""}else if(Array.isArray(j)){j.forEach(function(x){if(x&&x.quote&&x.rate){r[x.quote]=x.rate;d=d||x.date||""}})}else return null;return r.USD>0?{r:r,d:d}:null}
+function loadRates(){var c=null;try{c=JSON.parse(localStorage.getItem("druckkalk-rates"))}catch(e){}
+if(c&&c.r&&c.r.USD){RATES=Object.assign({EUR:1},c.r);RINFO={live:true,date:c.d||""};applyMoney();showRate();post();if(Date.now()-c.t<43200000)return}
+if(typeof fetch==="undefined"){showRate();return}
+var urls=["https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,CHF,PLN,CZK,DKK,SEK,NOK","https://api.frankfurter.dev/v2/rates?base=EUR&quotes=USD,GBP,CHF,PLN,CZK,DKK,SEK,NOK"];
+(function next(i){if(i>=urls.length){showRate();return}var ac=typeof AbortController!=="undefined"?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},6000);
+fetch(urls[i],ac?{signal:ac.signal}:{}).then(function(r){return r.json()}).then(function(j){clearTimeout(tm);var p=parseRates(j);if(!p)throw 0;RATES=Object.assign({EUR:1},p.r);RINFO={live:true,date:p.d};try{localStorage.setItem("druckkalk-rates",JSON.stringify({t:Date.now(),d:p.d,r:p.r}))}catch(e){}applyMoney();showRate();post();save()}).catch(function(){clearTimeout(tm);next(i+1)})})(0)}
+var FIL=[],PROD=[];try{PROD=JSON.parse(localStorage.getItem("druckkalk-prod"))||[]}catch(e){}
+function filExtra(){return FIL.reduce(function(a,f){return a+(f.g/1000)*f.p*rate(CUR)},0)}
+function rndP(x){var m=$("rnd").value;if(!m||m==="0")return x;var mw=$("mwstOn").checked?1+n("mwst")/100:1,g=x*mw,s=parseFloat(m);g=m==="x9"?Math.ceil(g-0.9-1e-9)+0.9:Math.ceil(g/s-1e-9)*s;return g/mw}
+function mk(t,p){var e=document.createElement(t);for(var k in p)e[k]=p[k];return e}
+function renderFil(){var el=$("fils");el.innerHTML="";FIL.forEach(function(f,i){var r=mk("div",{className:"frow"}),a=mk("input",{type:"number",inputMode:"decimal",placeholder:"g",value:String(f.g)}),b=mk("input",{type:"number",inputMode:"decimal",placeholder:SYM+"/kg",value:fmtM("fil",f.p*rate(CUR))}),x=mk("button",{type:"button",textContent:"×"});a.dataset.i=i;a.dataset.k="g";b.dataset.i=i;b.dataset.k="p";x.dataset.del=i;r.appendChild(a);r.appendChild(b);r.appendChild(x);el.appendChild(r)})}
+function persistProd(){try{localStorage.setItem("druckkalk-prod",JSON.stringify(PROD))}catch(e){}}
+function renderProd(){var el=$("plist");el.innerHTML="";if(!PROD.length){el.appendChild(mk("div",{className:"sub",textContent:tr("Noch keine Produkte gespeichert")}));return}PROD.forEach(function(p,i){var r=mk("div",{className:"prow"}),b=mk("button",{type:"button",textContent:p.n}),s=mk("small",{textContent:p.gew+" g · "+p.h+" h "+p.m+" min"}),x=mk("button",{type:"button",className:"pd",textContent:"×"});b.dataset.l=i;x.dataset.d=i;b.appendChild(s);r.appendChild(b);r.appendChild(x);el.appendChild(r)})}
+function saveProduct(){var nm=$("pname").value.trim()||("#"+(PROD.length+1)),o={n:nm,gew:$("gew").value,abf:$("abf").value,h:$("h").value,m:$("m").value,qty:$("qty").value,nach:$("nach").value,fil:JSON.parse(JSON.stringify(FIL))},i=PROD.map(function(p){return p.n}).indexOf(nm);if(i>=0)PROD[i]=o;else PROD.push(o);persistProd();$("pname").value="";renderProd()}
+function loadProduct(i){var p=PROD[i];if(!p)return;["gew","abf","h","m","qty","nach"].forEach(function(k){$(k).value=p[k]});FIL=JSON.parse(JSON.stringify(p.fil||[]));renderFil();upd()}
+function extraUI(){var pn=$("pname");if(pn)pn.placeholder=tr("Produktname");renderFil();renderProd()}
+function parseTime(s){var m=/(?:(\d+)\s*d)?\s*(?:(\d+)\s*h)?\s*(?:(\d+)\s*m)?\s*(?:(\d+)\s*s)?/.exec(s);if(!m)return 0;return(+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0)}
+function parseGcode(t){var g=[],sec=0,m;m=/filament used \[g\]\s*[=:]\s*([\d.,\s]+)/i.exec(t);if(m)g=m[1].split(",").map(function(x){return parseFloat(x)}).filter(function(x){return x>0});if(!g.length){m=/total filament weight \[g\]\s*[=:]\s*([\d.]+)/i.exec(t);if(m)g=[parseFloat(m[1])]}
+[/total estimated time\s*[=:]\s*([^\r\n;]+)/i,/estimated printing time \(normal mode\)\s*[=:]\s*([^\r\n;]+)/i,/model printing time\s*[=:]\s*([^\r\n;]+)/i].forEach(function(re){if(!sec){var q=re.exec(t);if(q)sec=parseTime(q[1])}});if(!sec){m=/^;TIME:(\d+)/m.exec(t);if(m)sec=+m[1]}
+return g.length||sec?{g:g,sec:sec}:null}
+function parseSlice(x){var doc=new DOMParser().parseFromString(x,"text/xml"),pl=doc.querySelector("plate")||doc,sec=0,g=[];pl.querySelectorAll("metadata").forEach(function(e){if(e.getAttribute("key")==="prediction")sec=+e.getAttribute("value")||sec});pl.querySelectorAll("filament").forEach(function(e){var u=parseFloat(e.getAttribute("used_g"));if(u>0)g.push(u)});return g.length||sec?{g:g,sec:sec}:null}
+async function readZip(buf){var dv=new DataView(buf),u8=new Uint8Array(buf),e=-1;for(var i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-70000);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}if(e<0)return null;var cnt=dv.getUint16(e+10,true),off=dv.getUint32(e+16,true),out=[];for(var k=0;k<cnt;k++){if(dv.getUint32(off,true)!==0x02014b50)break;var nl=dv.getUint16(off+28,true),el=dv.getUint16(off+30,true),cl=dv.getUint16(off+32,true);out.push({name:new TextDecoder().decode(u8.subarray(off+46,off+46+nl)),meth:dv.getUint16(off+10,true),csz:dv.getUint32(off+20,true),lho:dv.getUint32(off+42,true)});off+=46+nl+el+cl}return{u8:u8,dv:dv,files:out}}
+async function zipText(z,f){var l=f.lho,nl=z.dv.getUint16(l+26,true),el=z.dv.getUint16(l+28,true),s=l+30+nl+el,d=z.u8.subarray(s,s+f.csz);if(f.meth===0)return new TextDecoder().decode(d);var ds=new DecompressionStream("deflate-raw"),w=ds.writable.getWriter();w.write(d);w.close();return await new Response(ds.readable).text()}
+async function importFile(f){var msg=$("impmsg"),r=null;msg.textContent="…";try{var nm=f.name.toLowerCase();if(/\.3mf$/.test(nm)){var z=await readZip(await f.arrayBuffer());if(z){var si=z.files.filter(function(x){return /slice_info\.config$/i.test(x.name)})[0];if(si)r=parseSlice(await zipText(z,si));if(!r){var gc=z.files.filter(function(x){return /\.gcode$/i.test(x.name)})[0];if(gc){var t=await zipText(z,gc);r=parseGcode(t.slice(0,300000)+"\n"+t.slice(-300000))}}}}else{var hd=await f.slice(0,300000).text(),tl=f.size>600000?await f.slice(f.size-300000).text():"";r=parseGcode(hd+"\n"+tl)}}catch(e){r=null}
+if(!r){msg.textContent=tr("Keine Werte in der Datei gefunden");return}
+var base=n("fil")/rate(CUR),tot=0,txt=[];if(r.g.length){$("gew").value=String(Math.round(r.g[0]*10)/10);FIL=r.g.slice(1).map(function(x){return{g:Math.round(x*10)/10,p:base}});r.g.forEach(function(x){tot+=x});txt.push((Math.round(tot*10)/10)+" g")}
+if(r.sec){var mm=Math.round(r.sec/60);$("h").value=Math.floor(mm/60);$("m").value=mm%60;txt.push(Math.floor(mm/60)+" h "+mm%60+" min")}
+renderFil();upd();msg.textContent=tr("Aus Datei übernommen")+": "+txt.join(" · ")}
+function initExtra(){$("fils").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i,v=parseFloat(String(t.value).replace(",","."))||0;if(!FIL[i])return;if(t.dataset.k==="g")FIL[i].g=v;else FIL[i].p=v/rate(CUR);upd()});
+$("fils").addEventListener("click",function(e){var t=e.target;if(t.dataset&&t.dataset.del!==undefined){FIL.splice(+t.dataset.del,1);renderFil();upd()}});
+$("addfil").addEventListener("click",function(){FIL.push({g:0,p:n("fil")/rate(CUR)});renderFil();upd()});
+$("psave").addEventListener("click",saveProduct);
+$("plist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.d!==undefined){PROD.splice(+b.dataset.d,1);persistProd();renderProd()}else if(b.dataset.l!==undefined)loadProduct(+b.dataset.l)});
+$("imp").addEventListener("change",function(){var f=this.files&&this.files[0];if(f)importFile(f);this.value=""})}
+function setCurrency(c){CUR=c;try{localStorage.setItem("druckkalk-cur",c)}catch(e){}applyMoney();setLang(LANG);save()}
+function symOf(){try{SYM=new Intl.NumberFormat(LOC[LANG]||"de-DE",{style:"currency",currency:CUR,currencyDisplay:"narrowSymbol"}).formatToParts(0).filter(function(p){return p.type==="currency"})[0].value}catch(e){SYM="€"}}
+function tr(s){var m=MAP[s];if(m!==undefined)return m;var j=s.indexOf(" (");if(j>0&&MAP[s.slice(0,j)]!==undefined)return MAP[s.slice(0,j)]+s.slice(j);return s}
+function setLang(l){if(l!=="de"&&!T[l])l="de";LANG=l;symOf();MAP={};if(l!=="de")DEK.forEach(function(k,i){MAP[k]=T[l][i]});NODES.forEach(function(o){o.n.nodeValue=o.a+(l==="de"?DEK[o.i]:T[l][o.i]).split("€").join(SYM)+o.b});document.documentElement.lang=l;document.title=(l==="de"?DEK:T[l])[55];try{localStorage.setItem("druckkalk-lang",l)}catch(e){}showRate();extraUI();post()}
+function setTh(t){document.body.setAttribute("data-th",t);try{localStorage.setItem("druckkalk-th",t)}catch(e){}}
+try{var th0=localStorage.getItem("druckkalk-th");if(th0)document.body.setAttribute("data-th",th0)}catch(e){}
+$("themes").addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(t)setTh(t)});
+function post(){calc();deco()}
+function upd(){syncBase();post();save()}
+load();
+if(MAT[$("mat").value]!==n("w"))$("mat").value="custom";
+$("mat").addEventListener("change",function(){var v=MAT[$("mat").value];if(v)$("w").value=v;upd()});
+$("w").addEventListener("input",function(){var c=MAT[$("mat").value];if(c!==undefined&&c!==n("w"))$("mat").value="custom"});
+ids.forEach(function(i){$(i).addEventListener("input",upd)});
+$("mwstOn").addEventListener("change",upd);
+$("versOn").addEventListener("change",upd);
+(function(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nd;while(nd=w.nextNode()){var pt=nd.parentNode.tagName;if(pt==="SCRIPT"||pt==="STYLE")continue;var s=nd.nodeValue,t=s.trim(),i=DEK.indexOf(t);if(i>=0)NODES.push({n:nd,i:i,a:s.slice(0,s.indexOf(t)),b:s.slice(s.indexOf(t)+t.length)})}
+var l="";try{l=localStorage.getItem("druckkalk-lang")||""}catch(e){}
+if(!l){var b=(navigator.language||"de").slice(0,2);l=(b==="de"||T[b])?b:"en"}
+var c="EUR";try{c=localStorage.getItem("druckkalk-cur")||"EUR"}catch(e){}CUR=c;$("cur").value=CUR;applyMoney();$("cur").addEventListener("change",function(){setCurrency($("cur").value)});
+$("lang").value=l;$("lang").addEventListener("change",function(){setLang($("lang").value)});initExtra();setLang(l);loadRates()})();
+post();
+</script>
+</body>
+</html>
