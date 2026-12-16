@@ -234,6 +234,7 @@ body[data-th='weiss'] .btn,body[data-th='weiss'] .frow button,body[data-th='weis
 </div>
 </main>
 <script>
+window.addEventListener("error",function(e){try{var b=document.getElementById("errbox");if(!b){b=document.createElement("div");b.id="errbox";b.style.cssText="position:relative;z-index:9;margin:8px;padding:10px 14px;border-radius:12px;background:#a32d2d;color:#fff;font:13px/1.4 system-ui";document.body.insertBefore(b,document.body.firstChild)}b.textContent="Fehler: "+(e.message||"unbekannt")+" – bitte Screenshot senden"}catch(x){}});
 var ids=["gew","abf","h","m","qty","nach","fil","kwh","w","ver","lohn","pack","fehl","mar","gebuehr","mwst","mat","vers","gfix","fixm","fixn","rab5","rab10","rab25","rust","rnd"];
 var MAT={pla:240,petg:300,abs:450,pc:540};
 var LAST={};
@@ -242,8 +243,8 @@ var KEY="druckkalk-v1";
 function $(i){return document.getElementById(i)}
 function n(i){var v=parseFloat(String($(i).value).replace(",","."));return isNaN(v)?0:v}
 function eur(x){return x.toLocaleString(LOC[LANG]||"de-DE",{style:"currency",currency:CUR})}
-function load(){try{var s=localStorage.getItem(KEY);if(!s)return;var o=JSON.parse(s);ids.forEach(function(i){if(o[i]!==undefined)$(i).value=o[i]});$("mwstOn").checked=!!o.mwstOn;$("versOn").checked=o.versOn!==false;if(o.eur)MONEY.forEach(function(i){if(o.eur[i]!==undefined)$(i).dataset.eur=o.eur[i]});if(o.fil)FIL=o.fil}catch(e){}}
-function save(){try{var o={};ids.forEach(function(i){o[i]=$(i).value});o.mwstOn=$("mwstOn").checked;o.versOn=$("versOn").checked;o.eur={};MONEY.forEach(function(i){o.eur[i]=$(i).dataset.eur});o.fil=FIL;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(){try{var s=localStorage.getItem(KEY);if(!s)return;var o=JSON.parse(s);ids.forEach(function(i){if(o[i]!==undefined&&o[i]!==null&&typeof o[i]!=="object")$(i).value=o[i]});$("mwstOn").checked=!!o.mwstOn;$("versOn").checked=o.versOn!==false;if(o.eur)MONEY.forEach(function(i){if(o.eur[i]!==undefined)$(i).dataset.eur=o.eur[i]});var fl=Array.isArray(o.fils)?o.fils:(Array.isArray(o.fil)?o.fil:null);if(fl)window.__fils=fl}catch(e){}}
+function save(){try{var o={};ids.forEach(function(i){o[i]=$(i).value});o.mwstOn=$("mwstOn").checked;o.versOn=$("versOn").checked;o.eur={};MONEY.forEach(function(i){o.eur[i]=$(i).dataset.eur});o.fils=FIL;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function calc(){
  var hours=n("h")+n("m")/60;
  var material=(n("gew")+n("abf"))/1000*n("fil")+filExtra();
@@ -327,7 +328,8 @@ if(!r){msg.textContent=tr("Keine Werte in der Datei gefunden");return}
 var base=n("fil")/rate(CUR),tot=0,txt=[];if(r.g.length){$("gew").value=String(Math.round(r.g[0]*10)/10);FIL=r.g.slice(1).map(function(x){return{g:Math.round(x*10)/10,p:base}});r.g.forEach(function(x){tot+=x});txt.push((Math.round(tot*10)/10)+" g")}
 if(r.sec){var mm=Math.round(r.sec/60);$("h").value=Math.floor(mm/60);$("m").value=mm%60;txt.push(Math.floor(mm/60)+" h "+mm%60+" min")}
 renderFil();upd();msg.textContent=tr("Aus Datei übernommen")+": "+txt.join(" · ")}
-function initExtra(){$("fils").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i,v=parseFloat(String(t.value).replace(",","."))||0;if(!FIL[i])return;if(t.dataset.k==="g")FIL[i].g=v;else FIL[i].p=v/rate(CUR);upd()});
+function initExtra(){try{if(Array.isArray(window.__fils))FIL=window.__fils.filter(function(f){return f&&isFinite(f.g)&&isFinite(f.p)}).map(function(f){return{g:+f.g,p:+f.p}})}catch(e){FIL=[]}
+$("fils").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i,v=parseFloat(String(t.value).replace(",","."))||0;if(!FIL[i])return;if(t.dataset.k==="g")FIL[i].g=v;else FIL[i].p=v/rate(CUR);upd()});
 $("fils").addEventListener("click",function(e){var t=e.target;if(t.dataset&&t.dataset.del!==undefined){FIL.splice(+t.dataset.del,1);renderFil();upd()}});
 $("addfil").addEventListener("click",function(){FIL.push({g:0,p:n("fil")/rate(CUR)});renderFil();upd()});
 $("psave").addEventListener("click",saveProduct);
