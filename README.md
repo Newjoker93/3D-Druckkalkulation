@@ -5,6 +5,7 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 ## Funktionen
 
 - Berechnung von Filament-, Strom- und Geräteverschleißkosten
+- Abschreibung (AfA) der Geräte: Kaufpreis wird auf die Druckstunden der Nutzungsdauer verteilt
 - Materialauswahl (PLA, PETG/TPU, ABS/ASA, PC/PA/CF), die die typische Druckerleistung voreinstellt
 - Nachbearbeitung zum eigenen Stundenlohn, Rüstzeit pro Auftrag, Verpackung und Rücklage für Fehldrucke
 - Versandkosten, prozentuale und feste Plattformgebühren, monatliche Fixkosten
@@ -13,6 +14,16 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 - Kostenaufschlüsselung pro Stück mit Symbolen und einem farbigen Kostenbalken
 - Gewinnanzeige mit Ampelfarben je nach Marge
 - Mengenrabatt-Tabelle für 1, 5, 10 und 25 Stück
+- Acht Sprachen (Deutsch, Englisch, Französisch, Niederländisch, Polnisch, Tschechisch, Dänisch, Italienisch) mit Auswahlfeld unter dem Titel, wählbarer Währung und automatischer Kursumrechnung; Zahlen und Euro-Beträge werden passend zur Sprache formatiert
+- Produktliste: Teile unter einem Namen speichern und wieder laden
+- Mehrere Filamente pro Teil für Mehrfarbdrucke
+- Import von Gewicht und Druckzeit aus 3MF- und G-Code-Dateien des Slicers
+- Preisrundung auf ,10 / ,50 / volle Beträge / x,90
+- Menü mit vier Bereichen: Kalkulator, Aufträge, Auswertung und Protokoll
+- Auftragsverwaltung mit Kunde, Status, Termin und Notiz
+- Auswertung mit Kennzahlen, Monatsdiagramm, Top-Produkten und Kleinunternehmergrenze
+- Wartungs- und Druckprotokoll, das echten Verschleiß pro Stunde und echte Fehldruckquote ermittelt
+- Datensicherung zum Übertragen aller Daten auf ein anderes Gerät
 - Neun Farbthemen: Violett, Blau, Grün, edles Weiß, neutrales Dunkel, Sonnenuntergang, Rot, Gold und Rosa
 - Eigene Einstellungen und Farbthema werden im Browser gespeichert
 - Mobil und am PC nutzbar, auf breiten Bildschirmen mit mehreren Spalten nebeneinander
@@ -47,7 +58,10 @@ Auf dem iPhone: In Safari auf das Teilen-Symbol tippen und „Zum Home-Bildschir
 | Strom (€/kWh) | Dein Strompreis | 0,35 |
 | Material | Setzt die Leistung automatisch | PLA |
 | Ø Leistung Drucker (W) | Durchschnittliche Leistungsaufnahme beim Drucken | 240 |
-| Verschleiß Drucker (€/h) | Anteil für Düsen, Platten, Wartung, Anschaffung | 0,30 |
+| Verschleiß Drucker (€/h) | Verschleißteile und Wartung (Düsen, Platten, Riemen) | 0,30 |
+| Anschaffungskosten Geräte (€, netto) | Kaufpreis von Drucker und Zubehör für die Abschreibung | 0 |
+| Nutzungsdauer (Jahre) | Zeitraum, über den die Geräte abgeschrieben werden | 3 |
+| Druckstunden pro Jahr | Erwartete Druckstunden pro Jahr | 1500 |
 | Stundenlohn (€/h) | Bewertung deiner Arbeitszeit | 15 |
 | Verpackung/Sonstiges (€) | Material pro Stück | 0,50 |
 | Fehldruckquote (%) | Aufschlag für misslungene Drucke | 10 |
@@ -68,6 +82,12 @@ Zwei Schalter steuern außerdem:
 
 Die Startwerte sind Beispielwerte. Bitte passe sie an dein Gerät, dein Material und deine tatsächlichen Kosten an.
 
+## Abschreibung (AfA)
+
+Die Abschreibung verteilt den Kaufpreis deiner Geräte gleichmäßig auf alle Druckstunden der Nutzungsdauer (lineare, kalkulatorische Abschreibung). Beispiel: 1.500 € Kaufpreis, 3 Jahre, 1.500 Druckstunden pro Jahr ergeben 0,33 € pro Druckstunde. Ein Druck mit 3 Stunden trägt also 1,00 € Abschreibung. Mit 0 € Anschaffungskosten ist die Abschreibung ausgeschaltet.
+
+Wenn du die Abschreibung nutzt, sollte das Feld „Verschleiß Drucker" nur noch Verschleißteile und Wartung enthalten, sonst wird der Kaufpreis doppelt gerechnet. Die Rechnung dient der Preiskalkulation. Wie du die Geräte steuerlich absetzt (zum Beispiel sofort als geringwertiges Wirtschaftsgut bis 800 € netto, linear über die Nutzungsdauer oder degressiv), ist davon unabhängig und gehört in die Buchhaltung. Bitte mit Steuerberater klären.
+
 ## Materialwerte
 
 | Material | Leistung | Quelle |
@@ -86,8 +106,9 @@ Die Werte sind Durchschnittswerte für den laufenden Druck. Aufheizen, Raumtempe
 Material           = (Gewicht + Abfall) / 1000 × Filamentpreis
 Strom              = Druckzeit(h) × Leistung(W) / 1000 × Strompreis
 Verschleiß         = Druckzeit(h) × Verschleiß(€/h)
+Abschreibung (AfA) = Druckzeit(h) × Anschaffungskosten / (Nutzungsdauer × Druckstunden pro Jahr)
 Arbeit             = Nachbearbeitung(min) / 60 × Stundenlohn
-Basiskosten        = Material + Strom + Verschleiß + Arbeit + Verpackung
+Basiskosten        = Material + Strom + Verschleiß + Abschreibung + Arbeit + Verpackung
 Fehldruck-Rücklage = Basiskosten × Fehldruckquote
 Fixkostenanteil    = Fixkosten pro Monat / Verkaufte Teile pro Monat
 Versandanteil      = Versand / Stückzahl          (nur wenn du den Versand trägst)
@@ -129,17 +150,59 @@ Die Zeile **Gewinn** in der Kostenliste ändert ihre Farbe nach der tatsächlich
 
 Im Thema „Dunkel" ist die Zeile bewusst grau. Der Kostenbalken zeigt den Anteil von Filament (orange), Strom (gelb), Arbeit und Geräte (blau) sowie Sonstiges (pink) an den Selbstkosten.
 
+## Sprachen
+
+Unter dem Titel wählst du links die Sprache und rechts daneben die Währung (EUR, USD, GBP, CHF, PLN, CZK, DKK, SEK, NOK). Beim Wechsel der Währung werden alle Geldbeträge in den Feldern (Filament, Strom, Verschleiß, Stundenlohn, Verpackung, Versand, feste Gebühr, Fixkosten) automatisch umgerechnet, ebenso die Anzeige der Preise und die Einheiten in den Feldbeschriftungen. Intern bleiben deine Werte in Euro gespeichert, damit beim Hin- und Herschalten nichts durch Rundung abdriftet. Wenn du in einer anderen Währung Werte eintippst, werden sie mit dem aktuellen Kurs nach Euro zurückgerechnet. Die Währung wird unter `druckkalk-cur` gespeichert.
+
+### Wechselkurse
+
+Die Kurse kommen von der kostenlosen Frankfurter-API (`api.frankfurter.dev`, Referenzkurse der Europäischen Zentralbank) und werden beim Öffnen abgerufen. Sie werden 12 Stunden im Browser zwischengespeichert (`druckkalk-rates`). Unter der Auswahl steht der verwendete Kurs mit Datum.
+
+Kann die Seite die Kurse nicht abrufen (offline, Dienst nicht erreichbar oder die Seite läuft in einer Umgebung, die Anfragen an fremde Server sperrt), nutzt der Kalkulator den zuletzt gespeicherten Kurs. Gibt es keinen, rechnet er mit festen Richtwerten und zeigt den Hinweis „Richtwert, nicht live" an. Diese Richtwerte stehen im Objekt `RATES` in der Datei und sollten gelegentlich aktualisiert werden. Die Kurse sind Referenzkurse und keine Handelskurse, für Zahlungen gelten die Kurse deiner Bank oder Plattform. Beim ersten Öffnen nimmt der Kalkulator die Sprache deines Browsers, wenn sie unterstützt wird (sonst Englisch). Die Wahl wird im Browser gespeichert (`druckkalk-lang`). Die Übersetzungen stehen direkt in der Datei im Objekt `T`, jede Sprache ist eine Liste in derselben Reihenfolge wie die deutschen Texte in `DEK`. Eine weitere Sprache fügst du hinzu, indem du eine Liste ergänzt und eine Option im Auswahlfeld anlegst.
+
 ## Farbthemen
 
-Oben rechts wählst du zwischen Schwarz, Weiß, Violett, Blau, Grün, Sonnenuntergang, Rot, Gold und Rosa. Beim ersten Öffnen ist Gold voreingestellt. Die Wahl wird im Browser gespeichert.
+In einer eigenen Zeile unter Sprache und Währung wählst du zwischen Schwarz, Weiß, Violett, Blau, Grün, Sonnenuntergang, Rot, Gold und Rosa. Beim ersten Öffnen ist Gold voreingestellt. Die Wahl wird im Browser gespeichert.
 
 ## Layout
 
 Das Layout passt sich der Fensterbreite an: eine Spalte auf dem Handy und zwei Spalten ab etwa 700 Pixel. Ab etwa 1000 Pixel Fensterbreite steht oben eine breite Ergebnisleiste mit Verkaufspreis und Gewinn über die ganze Breite, darunter drei Spalten: Das Teil, Deine Einstellungen sowie Kosten pro Stück mit Mengenrabatt.
 
+## Aufträge
+
+Im Kalkulator legt der Knopf „Als Auftrag übernehmen“ die aktuelle Berechnung als Auftrag an: Produktname (aus dem Feld „Produktname“ der Produktliste, sonst „Auftrag n“), Menge, Preis pro Stück, Gesamtpreis, Versand, Gewinn, Materialverbrauch und Druckzeit werden dabei festgehalten. Spätere Änderungen im Kalkulator ändern bestehende Aufträge nicht.
+
+Im Bereich **Aufträge** trägst du Kunde, Termin und Notiz ein und setzt den Status: angefragt, in Druck, versendet, bezahlt oder storniert. Die Farbe am linken Rand zeigt den Status. Oben filterst du nach Status, „Offen“ zeigt angefragte und laufende Aufträge. Die Zahl im Menü zeigt die offenen Aufträge. Löschen geht mit zweimaligem Tippen.
+
+## Auswertung
+
+Gezählt werden nur Aufträge mit Status in Druck, versendet oder bezahlt, jeweils ohne MwSt. Der Umsatz enthält den Versand, der dem Kunden berechnet wird.
+
+- **Kennzahlen** für das gewählte Jahr: Umsatz, Gewinn, Aufträge, Druckstunden, durchschnittliche Marge und offene Aufträge
+- **Monatsdiagramm** mit Umsatz (blau) und Gewinn (grün); ein Tipp auf einen Monat zeigt die Werte
+- **Top-Produkte** nach Umsatz
+- **Kleinunternehmergrenze**: Umsatz des laufenden Kalenderjahres im Verhältnis zur Grenze von 25.000 € (für das Folgejahr) und 100.000 € (im laufenden Jahr). Die Anzeige ist nur ein Richtwert und keine Steuerberatung.
+
+## Protokoll
+
+Hier trägst du **Ersatzteile**, **Wartungen** und **Fehldrucke** ein, jeweils mit Datum, Beschreibung, Kosten, verlorener Druckzeit und verlorenem Material.
+
+Daraus ermittelt die App:
+
+```
+Verschleiß pro Druckstunde = Kosten aller Ersatzteile und Wartungen / Druckstunden
+Fehldruckquote             = verlorene Druckzeit der Fehldrucke / Druckstunden × 100
+```
+
+Als Druckstunden zählen die Aufträge mit Status in Druck, versendet oder bezahlt plus die verlorene Zeit der Fehldrucke. Alternativ trägst du die Gesamtstunden laut Drucker ein. Die Werte erscheinen erst ab 20 Druckstunden. Mit „In Kalkulator übernehmen“ ersetzt du die Platzhalter im Kalkulator durch deine gemessenen Werte.
+
+## Datensicherung
+
+Unter **Auswertung → Datensicherung** kopierst oder lädst du eine Sicherung aller Daten (Einstellungen, Produkte, Aufträge, Protokoll, Sprache, Währung, Farbthema). Auf dem anderen Gerät fügst du sie ein oder lädst die Datei und tippst auf „Importieren“. Vorhandene Daten werden dabei überschrieben. In der Vorschau bei Claude ist nur das Kopieren möglich, auf GitHub Pages auch das Herunterladen als Datei.
+
 ## Datenspeicherung
 
-Alle Einstellungen werden im `localStorage` deines Browsers unter dem Schlüssel `druckkalk-v1` gespeichert, das Farbthema unter `druckkalk-th`. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
+Alle Daten werden im `localStorage` deines Browsers gespeichert: Einstellungen unter `druckkalk-v1`, Produkte unter `druckkalk-prod`, Aufträge unter `druckkalk-orders`, das Protokoll unter `druckkalk-log`, die Druckerstunden unter `druckkalk-ph`, Sprache, Währung und Farbthema unter `druckkalk-lang`, `druckkalk-cur` und `druckkalk-th`. Sichere deine Daten regelmäßig über die Datensicherung, besonders auf dem iPhone. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
 
 ## Veröffentlichung mit GitHub Pages
 
@@ -155,3 +218,7 @@ Dieses Programm ersetzt keine Steuer- oder Rechtsberatung. Bitte prüfe diese Pu
 - Die Kleinunternehmerregelung hat Umsatzgrenzen (nach den zuletzt geprüften Angaben 25.000 € im Vorjahr und 100.000 € im laufenden Jahr, jeweils netto). Bitte aktuelle Werte prüfen.
 - Viele Modelle von Plattformen wie Printables oder Thingiverse sind nur für nichtkommerzielle Nutzung freigegeben. Verkaufe nur eigene Designs oder Modelle mit passender Lizenz, und achte auf Marken- und Urheberrechte.
 - Für Online-Verkäufe gelten Impressum, Widerrufsbelehrung und Produktsicherheitsvorgaben (GPSR). Bei Verpackungen kommt die Registrierung bei LUCID dazu.
+
+## Lizenz
+
+[Hier die gewählte Lizenz eintragen, z. B. MIT. Die Lizenzdatei `LICENSE` im Repository ablegen.]
