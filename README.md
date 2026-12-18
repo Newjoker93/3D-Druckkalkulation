@@ -2,6 +2,38 @@
 
 Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzeit und Stückzahl ein und erhältst sofort die Selbstkosten, den empfohlenen Verkaufspreis und deinen Gewinn pro Stück. Das Programm besteht aus **einer einzigen HTML-Datei**, läuft komplett im Browser und braucht weder Server noch Konto noch Installation.
 
+## Version
+
+Aktuelle Version: **3.4.0** (18.12.2026)
+
+Die Versionsnummer steht in der App unter dem Titel und unter Einstellungen → Über diese App.
+
+### Änderungsverlauf
+
+- **3.4.0** (18.12.2026): Bereich „Über diese App“ in den Einstellungen mit Versionsnummer, Änderungsverlauf und Anleitung (README); Versionsnummer unter dem Titel
+- **3.3.0** (18.12.2026): Neue Fehlerleiste: rote Fehler und orange Warnungen fahren vom oberen Rand herein; Alle Fehlermeldungen laufen über die Leiste, auch bisher stille Fehler (Speicher voll, ungültiger Preis, leere Wartungsaufgabe)
+- **3.2.0** (18.12.2026): Import liest 3MF-Dateien im ZIP64-Format von Bambu Studio; Klarere Beschriftung „Geslicte Datei laden“ und eigene Meldung für nicht geslicte Projektdateien
+- **3.1.0** (18.12.2026): Import mit Plattenauswahl, Filamentfarben und -typ, automatischer Materialwahl; Vorschaubild aus der 3MF als Katalogfoto; Mehrere Dateien auf einmal als Produkte, Ziehen und Ablegen am PC
+- **3.0.0** (18.12.2026): Neuer Aufbau mit Startseite und Bereichen Verkauf, Werkstatt, Wissen, Einstellungen; Kunden, Rechnungsübersicht, Produktkatalog mit Fotos; Wartungsplan, Druckwarteschlange, Fehlerdiagnose, Checkliste Gewerbe
+- **2.7.0** (17.12.2026): Mehrere Drucker mit eigenen Profilen; Reiter Materialien mit Druck- und Trocknungswerten
+- **2.6.0** (17.12.2026): Wahlweise fester Maschinenstundensatz; Menü in Gruppen; Korrektur: Datumsfeld überlappte in Aufträgen auf dem iPhone
+- **2.5.0** (17.12.2026): Angebote mit Nummern, Auftragsbestätigung und Rechnung zum Drucken; Firmendaten für Dokumente
+- **2.4.0** (16.12.2026): Bereiche Aufträge, Auswertung und Protokoll; Datensicherung zum Übertragen auf andere Geräte
+- **2.3.0** (16.12.2026): Abschreibung (AfA) der Geräte
+- **2.2.0** (16.12.2026): Produktliste, mehrere Filamente, Slicer-Import, Preisrundung; Korrekturen: blauer Balken auf dem iPhone, Felder auf gleicher Höhe, Preis blieb bei „–“ durch alte Speicherstände
+- **2.1.0** (Dez. 2026): Währungsauswahl mit automatischer Umrechnung (EZB-Kurse); Titel wird mit übersetzt
+- **2.0.0** (Dez. 2026): Acht Sprachen; Korrektur: Seite war auf dem iPhone zu breit
+- **1.9.0** (Dez. 2026): Farbthemen Sonnenuntergang, Rot, Gold, Rosa; Gold als Standard; Neuer Titelbereich
+- **1.8.0** (Dez. 2026): Ganze Bildschirmbreite am PC, Ergebnis als breite Leiste oben
+- **1.7.0** (Dez. 2026): Mengenrabatt und Rüstzeit pro Auftrag
+- **1.6.0** (Dez. 2026): Farbthemen Weiß und Schwarz
+- **1.5.0** (Dez. 2026): Kostenbalken, Symbole, Gewinn-Ampel, erste Farbthemen, Mengenstaffel
+- **1.4.0** (Dez. 2026): Mehrspaltiges Layout am PC
+- **1.3.0** (Dez. 2026): Design im Stil des Wandpanels
+- **1.2.0** (Dez. 2026): Versand, feste Plattformgebühr, Fixkosten
+- **1.1.0** (Dez. 2026): Materialwahl mit passender Druckerleistung
+- **1.0.0** (Dez. 2026): Erste Version: Kalkulation aus Strompreis, Laufzeit und Filament mit Gewinnmarge
+
 ## Funktionen
 
 - Berechnung von Filament-, Strom- und Geräteverschleißkosten
