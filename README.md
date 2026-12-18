@@ -313,6 +313,29 @@ Druck-, Bett- und Trocknungswerte stammen aus dem Bambu Lab Wiki (Filament Guide
 
 Unter **Einstellungen → Datensicherung** kopierst oder lädst du eine Sicherung aller Daten (Einstellungen, Produkte, Aufträge, Protokoll, Sprache, Währung, Farbthema). Auf dem anderen Gerät fügst du sie ein oder lädst die Datei und tippst auf „Importieren“. Vorhandene Daten werden dabei überschrieben. In der Vorschau bei Claude ist nur das Kopieren möglich, auf GitHub Pages auch das Herunterladen als Datei.
 
+## Fehlermeldungen
+
+Fehler und Warnungen erscheinen als farbiger Balken, der vom oberen Bildschirmrand hereinfährt: **rot** für Fehler (verschwindet nach etwa 14 Sekunden), **orange** für Warnungen (etwa 9 Sekunden). Mit ✕ schließt du ihn sofort. Kommen mehrere Meldungen zusammen, zeigt der Balken „+n weitere Meldungen“ und blendet sie nacheinander ein.
+
+| Meldung | Typ | Wann |
+|---|---|---|
+| Keine Werte in der Datei gefunden: Projektdatei ohne Slice-Daten | Fehler | 3MF-Projektdatei, die nicht geslict ist |
+| Keine Werte in der Datei gefunden: keine gültige 3MF-Datei | Fehler | Datei ist beschädigt oder kein 3MF |
+| Datei konnte in diesem Browser nicht gelesen werden | Fehler | Browser kann die Datei nicht entpacken |
+| n Dateien konnten nicht gelesen werden | Fehler | Beim Import mehrerer Dateien |
+| Gewinnmarge und Plattformgebühr ergeben 100 % oder mehr | Warnung / Fehler | Bei der Eingabe bzw. beim Anlegen eines Angebots oder Auftrags |
+| Kein gültiger Preis | Fehler | Angebot oder Auftrag ohne berechenbaren Preis |
+| Rechnung unvollständig | Warnung | Beim Öffnen einer Rechnung mit fehlenden Pflichtangaben |
+| Drucken ist in der Vorschau bei Claude gesperrt | Warnung | Druckknopf in der Claude-Vorschau |
+| Daten konnten nicht gespeichert werden (Speicher voll) | Fehler | Browser-Speicher voll, z. B. durch viele Fotos |
+| Bild konnte nicht gelesen werden | Fehler | Ungültiges Foto im Produktkatalog |
+| Die Sicherungsdatei ist ungültig oder beschädigt | Fehler | Import einer falschen Sicherung |
+| Kopieren nicht möglich | Warnung | Zwischenablage gesperrt; Sicherung steht im Textfeld |
+| Live-Wechselkurse sind nicht erreichbar | Warnung | Einmal pro Sitzung bei einer anderen Währung als EUR |
+| Bitte eine Aufgabe und ein Intervall über 0 eingeben | Warnung | Leere Wartungsaufgabe |
+| Keine neuen Kunden gefunden | Warnung | Kundenübernahme ohne neue Namen |
+| Unerwarteter Fehler | Fehler | Jeder andere Programmfehler, mit Fehlertext |
+
 ## Datenspeicherung
 
 Alle Daten werden im `localStorage` deines Browsers gespeichert: Einstellungen unter `druckkalk-v1`, Produkte unter `druckkalk-prod`, Aufträge unter `druckkalk-orders`, das Protokoll unter `druckkalk-log`, die Drucker unter `druckkalk-printers`, Angebote unter `druckkalk-quotes`, Firmendaten unter `druckkalk-firm`, Kunden unter `druckkalk-customers`, Wartungsaufgaben unter `druckkalk-maint`, Fotos unter `druckkalk-img:…`, die Nummernkreise unter `druckkalk-seq`, Sprache, Währung und Farbthema unter `druckkalk-lang`, `druckkalk-cur` und `druckkalk-th`. Sichere deine Daten regelmäßig über die Datensicherung, besonders auf dem iPhone. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
