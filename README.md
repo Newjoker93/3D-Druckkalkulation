@@ -5,6 +5,7 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 ## Funktionen
 
 - Berechnung von Filament-, Strom- und Geräteverschleißkosten
+- Maschinenkosten wahlweise einzeln (Strom, Verschleiß, AfA) oder als fester Maschinenstundensatz
 - Abschreibung (AfA) der Geräte: Kaufpreis wird auf die Druckstunden der Nutzungsdauer verteilt
 - Materialauswahl (PLA, PETG/TPU, ABS/ASA, PC/PA/CF), die die typische Druckerleistung voreinstellt
 - Nachbearbeitung zum eigenen Stundenlohn, Rüstzeit pro Auftrag, Verpackung und Rücklage für Fehldrucke
@@ -19,7 +20,14 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 - Mehrere Filamente pro Teil für Mehrfarbdrucke
 - Import von Gewicht und Druckzeit aus 3MF- und G-Code-Dateien des Slicers
 - Preisrundung auf ,10 / ,50 / volle Beträge / x,90
-- Menü mit vier Bereichen: Kalkulator, Aufträge, Auswertung und Protokoll
+- Startseite mit Kennzahlen, Hinweisen und Schnellzugriff
+- Aufbau in Bereichen: Verkauf, Werkstatt, Wissen und Einstellungen, jeweils mit Unterseiten und Pfadzeile
+- Kundenliste, Rechnungsübersicht mit Zahlungsstatus und Produktkatalog mit Fotos
+- Wartungsplan mit Intervallen pro Drucker und Druckwarteschlange mit geschätzter Fertigstellung
+- Fehlerdiagnose für 12 typische Druckprobleme und Checkliste für die Gewerbegründung
+- Mehrere Drucker mit eigenen Profilen (Leistung, Verschleiß, Abschreibung, Maschinenstundensatz, Fehldruckquote)
+- Materialübersicht mit Druck-, Bett- und Trocknungswerten für 12 Filamente
+- Angebote, Auftragsbestätigungen und Rechnungen mit fortlaufender Nummer zum Drucken oder Speichern als PDF
 - Auftragsverwaltung mit Kunde, Status, Termin und Notiz
 - Auswertung mit Kennzahlen, Monatsdiagramm, Top-Produkten und Kleinunternehmergrenze
 - Wartungs- und Druckprotokoll, das echten Verschleiß pro Stunde und echte Fehldruckquote ermittelt
@@ -27,6 +35,52 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 - Neun Farbthemen: Violett, Blau, Grün, edles Weiß, neutrales Dunkel, Sonnenuntergang, Rot, Gold und Rosa
 - Eigene Einstellungen und Farbthema werden im Browser gespeichert
 - Mobil und am PC nutzbar, auf breiten Bildschirmen mit mehreren Spalten nebeneinander
+
+## Aufbau
+
+Die App öffnet mit der **Startseite**. Oben gibt es immer die Leiste Start · Verkauf · Werkstatt · Wissen · Einstellungen, darunter eine Pfadzeile (zum Beispiel „Start › Verkauf › Aufträge“), über die du zurückspringst.
+
+| Bereich | Unterseiten |
+|---|---|
+| 🏠 Start | Kennzahlen, Hinweise, Schnellzugriff |
+| 💶 Verkauf | Kalkulator, Angebote, Aufträge, Rechnungen, Kunden, Produktkatalog, Auswertung |
+| 🛠️ Werkstatt | Drucker, Wartungsplan, Druckwarteschlange, Protokoll |
+| 📚 Wissen | Materialien, Fehlerdiagnose, Checkliste Gewerbe |
+| ⚙️ Einstellungen | Sprache, Währung, Farbthema, Firmendaten, Datensicherung |
+
+Jede Seite hat eine eigene Adresse wie `…/#auftraege` oder `…/#wartung`, die du als Lesezeichen speichern kannst.
+
+## Startseite
+
+Kennzahlen: offene Aufträge, fällige Termine der nächsten 7 Tage, Umsatz im laufenden Monat, offene Rechnungen und fällige Wartungen. Darunter stehen Hinweise, jeweils mit Link: überfällige Rechnungen, überschrittene oder gefährdete Termine, fällige Wartungen, fehlende Firmendaten, Kleinunternehmergrenze ab 80 % und eine Erinnerung an die Datensicherung, wenn die letzte älter als 14 Tage ist.
+
+## Kunden
+
+Kunden mit Name, E-Mail, Telefon, Adresse und Notiz. „Kunden aus Aufträgen übernehmen“ legt alle Kundennamen aus Angeboten und Aufträgen als Kunden an. In Angeboten und Aufträgen füllt „Aus Kundenliste“ Name und Adresse aus. Pro Kunde siehst du Anzahl Aufträge, Angebote und Umsatz.
+
+## Rechnungen
+
+Alle Rechnungen aus den Aufträgen mit Nummer, Datum, Kunde, Betrag und Status: offen, überfällig (14 Tage nach Rechnungsdatum), bezahlt oder storniert. „Als bezahlt markieren“ setzt den Auftrag auf bezahlt. Oben stehen die Summen offen, überfällig und bezahlt im laufenden Jahr.
+
+## Produktkatalog
+
+Alle im Kalkulator gespeicherten Produkte mit Foto, Beschreibung, Preis für 1 Stück mit den aktuellen Einstellungen und Gewinn. Fotos werden auf 640 Pixel verkleinert und im Browser gespeichert (`druckkalk-img:<Produktname>`). Der Browser-Speicher ist begrenzt, bei vielen Fotos erscheint „Speicher voll“. „Im Kalkulator öffnen“ lädt das Produkt in den Kalkulator.
+
+## Wartungsplan
+
+Pro Drucker legst du Aufgaben mit Intervall in Druckstunden an, oder übernimmst Beispielaufgaben (Bauplatte reinigen 50 h, Düse prüfen 200 h, Riemen prüfen 300 h, Achsen schmieren 500 h, Lüfter und Filter 500 h). Die Beispielintervalle sind grobe Richtwerte und sollten an die Angaben des Herstellers angepasst werden. Ein Balken zeigt, wie viel vom Intervall verbraucht ist (grün, ab 80 % orange „bald fällig“, ab 100 % rot „fällig“). „Erledigt“ setzt den Zähler zurück und trägt die Wartung ins Protokoll ein. Druckstunden kommen aus Aufträgen und Fehldrucken oder aus der Angabe „Druckstunden gesamt laut Drucker“.
+
+## Druckwarteschlange
+
+Alle Aufträge mit Status angefragt oder in Druck, getrennt nach Drucker. Laufende Drucke stehen oben, danach nach Termin sortiert. Die Fertigstellung wird geschätzt, als würde ab jetzt ohne Pause nacheinander gedruckt. Liegt sie nach dem Termin, erscheint „Termin gefährdet“. Den Status änderst du direkt in der Liste.
+
+## Fehlerdiagnose und Checkliste
+
+Die **Fehlerdiagnose** beschreibt 12 typische Probleme (Verzug, Haftung, Fäden, Unterextrusion, verstopfte Düse, Schichtverschiebung, Elefantenfuß, Schichttrennung, feuchtes Filament, Überhänge, Naht, Ghosting) mit Ursachen und Lösungen und lässt sich durchsuchen.
+
+Die **Checkliste Gewerbe** enthält 13 Punkte von der Gewerbeanmeldung bis zum E-Rechnungs-Empfang zum Abhaken (gespeichert unter `druckkalk-check`). Sie ist ohne Gewähr und ersetzt keine Rechts- oder Steuerberatung.
+
+Die längeren Texte dieser Seiten gibt es auf Deutsch und Englisch, in den übrigen Sprachen erscheinen sie auf Englisch.
 
 ## Benutzung
 
@@ -81,6 +135,17 @@ Zwei Schalter steuern außerdem:
 - **Versand dem Kunden berechnen:** Ist er aktiv, wird der Versand zusätzlich zum Teilepreis ausgewiesen. Ist er aus, trägst du den Versand selbst, und er fließt anteilig in die Selbstkosten ein.
 
 Die Startwerte sind Beispielwerte. Bitte passe sie an dein Gerät, dein Material und deine tatsächlichen Kosten an.
+
+## Maschinenkosten
+
+Unter „Maschinenkosten“ wählst du, wie die Kosten des Druckers in den Preis eingehen:
+
+- **Einzeln berechnen (Standard):** Strom, Verschleiß und Abschreibung werden getrennt aus den jeweiligen Feldern berechnet. Darunter zeigt der Kalkulator, welchem Maschinenstundensatz das entspricht.
+- **Fester Maschinenstundensatz:** Du trägst einen Betrag pro Druckstunde ein, zum Beispiel aus deiner eigenen Kalkulation. Er ersetzt Strom, Verschleiß und Abschreibung; die Felder dafür werden ausgeblendet. In der Kostenliste erscheint eine Zeile „Maschinenkosten“.
+
+```
+Maschinenkosten = Druckzeit(h) × Maschinenstundensatz(€/h)
+```
 
 ## Abschreibung (AfA)
 
@@ -168,6 +233,23 @@ In einer eigenen Zeile unter Sprache und Währung wählst du zwischen Schwarz, W
 
 Das Layout passt sich der Fensterbreite an: eine Spalte auf dem Handy und zwei Spalten ab etwa 700 Pixel. Ab etwa 1000 Pixel Fensterbreite steht oben eine breite Ergebnisleiste mit Verkaufspreis und Gewinn über die ganze Breite, darunter drei Spalten: Das Teil, Deine Einstellungen sowie Kosten pro Stück mit Mengenrabatt.
 
+## Angebote
+
+Im Kalkulator legt „Als Angebot übernehmen“ die aktuelle Berechnung als Angebot an. Es bekommt eine fortlaufende Nummer (A-Jahr-001) und ist 14 Tage gültig. Im Bereich **Angebote** trägst du Kunde, Adresse und Notiz ein, änderst das Gültigkeitsdatum und den Status (offen, angenommen, abgelehnt). „In Auftrag umwandeln“ übernimmt das Angebot als Auftrag mit Status „in Druck“.
+
+Unter **Einstellungen** stehen deine **Firmendaten** (Name, Anschrift, E-Mail/Telefon, Steuernummer oder USt-IdNr., Bankverbindung). Sie erscheinen auf allen Dokumenten.
+
+## Dokumente drucken
+
+Für Angebote gibt es ein Angebot, für Aufträge eine Auftragsbestätigung und eine Rechnung. Die Dokumente öffnen sich als Vorschau auf weißem Papier; „Drucken“ öffnet den Druckdialog, dort kannst du auch „Als PDF sichern“ wählen. In der Vorschau bei Claude ist Drucken gesperrt, auf GitHub Pages funktioniert es.
+
+- **Rechnungsnummer:** Beim ersten Öffnen der Rechnung wird eine fortlaufende Nummer (R-Jahr-001) mit Rechnungsdatum vergeben und am Auftrag gespeichert. Weitere Aufrufe zeigen dieselbe Rechnung.
+- **Umsatzsteuer:** Wurde der Auftrag mit aktivierter MwSt. berechnet, zeigt die Rechnung Nettobeträge, Steuersatz, Steuerbetrag und Gesamtbetrag. Sonst erscheint der Hinweis „Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.“
+- **Pflichtangaben:** Fehlen Name, Anschrift, Steuernummer oder Kundendaten, zeigt die Vorschau einen roten Hinweis (wird nicht mitgedruckt).
+- **E-Rechnung:** Kleinunternehmer nach § 19 UStG und Rechnungen an Privatkunden brauchen keine E-Rechnung. Wer umsatzsteuerpflichtig ist und an andere Unternehmen in Deutschland verkauft, muss je nach Größe ab 2027, spätestens ab 2028 E-Rechnungen ausstellen. Das kann dieses Programm nicht; dafür ist eine Rechnungssoftware nötig.
+
+Die Vorlage ersetzt keine Steuerberatung.
+
 ## Aufträge
 
 Im Kalkulator legt der Knopf „Als Auftrag übernehmen“ die aktuelle Berechnung als Auftrag an: Produktname (aus dem Feld „Produktname“ der Produktliste, sonst „Auftrag n“), Menge, Preis pro Stück, Gesamtpreis, Versand, Gewinn, Materialverbrauch und Druckzeit werden dabei festgehalten. Spätere Änderungen im Kalkulator ändern bestehende Aufträge nicht.
@@ -196,13 +278,27 @@ Fehldruckquote             = verlorene Druckzeit der Fehldrucke / Druckstunden �
 
 Als Druckstunden zählen die Aufträge mit Status in Druck, versendet oder bezahlt plus die verlorene Zeit der Fehldrucke. Alternativ trägst du die Gesamtstunden laut Drucker ein. Die Werte erscheinen erst ab 20 Druckstunden. Mit „In Kalkulator übernehmen“ ersetzt du die Platzhalter im Kalkulator durch deine gemessenen Werte.
 
+## Drucker
+
+Jeder Drucker hat ein eigenes Profil mit Material/Leistung, Verschleiß, Abschreibung, Maschinenkosten-Modus, Maschinenstundensatz und Fehldruckquote. Oben in „Deine Einstellungen“ wählst du den aktiven Drucker; die Felder darunter zeigen und speichern dessen Werte. Strompreis, Filamentpreis, Stundenlohn und alle übrigen Einstellungen gelten für alle Drucker.
+
+Im Bereich **Drucker** legst du weitere Drucker an (sie übernehmen die Werte des aktiven Druckers), benennst sie um, machst einen Drucker aktiv oder löschst ihn. Pro Drucker siehst du Druckstunden, Aufträge, Wartungskosten, Maschinenstundensatz, Leistung und gemessenen Verschleiß.
+
+Aufträge und Angebote merken sich den Drucker, mit dem sie berechnet wurden. Neue Protokolleinträge gehören zum aktiven Drucker, und die gemessenen Werte im Protokoll gelten für den aktiven Drucker. Die Auswertung zeigt die Druckstunden pro Drucker. Bestehende Daten aus älteren Versionen werden beim ersten Start dem „Drucker 1“ zugeordnet.
+
+## Materialien
+
+Der Bereich **Materialien** ist ein Nachschlagewerk für PLA, PLA-CF, PETG, PETG-CF, TPU, ABS, ASA, PC, PA (Nylon), PA-CF/GF, PET-CF/GF und PVA. Eine Vergleichstabelle zeigt Düsen- und Betttemperatur, ob ein geschlossener Drucker und eine gehärtete Düse nötig sind und wie getrocknet wird. Darunter folgen Karten pro Material mit Bewertungen (Festigkeit, Hitze, UV, Flexibilität, Einfachheit), Eigenschaften, typischem Einsatz und Tipps sowie Hinweise zur Lagerung. Oben lässt sich nach Gruppe filtern.
+
+Druck-, Bett- und Trocknungswerte stammen aus dem Bambu Lab Wiki (Filament Guide und Dry Filament). Die Bewertungen sind grobe Richtwerte. Maßgeblich sind immer die Angaben auf der Spule und im Datenblatt des Herstellers. Die längeren Beschreibungen gibt es auf Deutsch und Englisch; in den übrigen Sprachen erscheinen sie auf Englisch.
+
 ## Datensicherung
 
-Unter **Auswertung → Datensicherung** kopierst oder lädst du eine Sicherung aller Daten (Einstellungen, Produkte, Aufträge, Protokoll, Sprache, Währung, Farbthema). Auf dem anderen Gerät fügst du sie ein oder lädst die Datei und tippst auf „Importieren“. Vorhandene Daten werden dabei überschrieben. In der Vorschau bei Claude ist nur das Kopieren möglich, auf GitHub Pages auch das Herunterladen als Datei.
+Unter **Einstellungen → Datensicherung** kopierst oder lädst du eine Sicherung aller Daten (Einstellungen, Produkte, Aufträge, Protokoll, Sprache, Währung, Farbthema). Auf dem anderen Gerät fügst du sie ein oder lädst die Datei und tippst auf „Importieren“. Vorhandene Daten werden dabei überschrieben. In der Vorschau bei Claude ist nur das Kopieren möglich, auf GitHub Pages auch das Herunterladen als Datei.
 
 ## Datenspeicherung
 
-Alle Daten werden im `localStorage` deines Browsers gespeichert: Einstellungen unter `druckkalk-v1`, Produkte unter `druckkalk-prod`, Aufträge unter `druckkalk-orders`, das Protokoll unter `druckkalk-log`, die Druckerstunden unter `druckkalk-ph`, Sprache, Währung und Farbthema unter `druckkalk-lang`, `druckkalk-cur` und `druckkalk-th`. Sichere deine Daten regelmäßig über die Datensicherung, besonders auf dem iPhone. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
+Alle Daten werden im `localStorage` deines Browsers gespeichert: Einstellungen unter `druckkalk-v1`, Produkte unter `druckkalk-prod`, Aufträge unter `druckkalk-orders`, das Protokoll unter `druckkalk-log`, die Drucker unter `druckkalk-printers`, Angebote unter `druckkalk-quotes`, Firmendaten unter `druckkalk-firm`, Kunden unter `druckkalk-customers`, Wartungsaufgaben unter `druckkalk-maint`, Fotos unter `druckkalk-img:…`, die Nummernkreise unter `druckkalk-seq`, Sprache, Währung und Farbthema unter `druckkalk-lang`, `druckkalk-cur` und `druckkalk-th`. Sichere deine Daten regelmäßig über die Datensicherung, besonders auf dem iPhone. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
 
 ## Veröffentlichung mit GitHub Pages
 
@@ -218,3 +314,7 @@ Dieses Programm ersetzt keine Steuer- oder Rechtsberatung. Bitte prüfe diese Pu
 - Die Kleinunternehmerregelung hat Umsatzgrenzen (nach den zuletzt geprüften Angaben 25.000 € im Vorjahr und 100.000 € im laufenden Jahr, jeweils netto). Bitte aktuelle Werte prüfen.
 - Viele Modelle von Plattformen wie Printables oder Thingiverse sind nur für nichtkommerzielle Nutzung freigegeben. Verkaufe nur eigene Designs oder Modelle mit passender Lizenz, und achte auf Marken- und Urheberrechte.
 - Für Online-Verkäufe gelten Impressum, Widerrufsbelehrung und Produktsicherheitsvorgaben (GPSR). Bei Verpackungen kommt die Registrierung bei LUCID dazu.
+
+## Lizenz
+
+[Hier die gewählte Lizenz eintragen, z. B. MIT. Die Lizenzdatei `LICENSE` im Repository ablegen.]
