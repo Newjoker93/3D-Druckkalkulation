@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>3D-Druck Kalkulator</title>
-<meta name="claude:search" content="Werkstatt-App für 3D-Druck-Verkäufer mit Startseite und Bereichen für Verkauf, Werkstatt und Wissen. Man gibt Filamentpreis, Gewicht, Druckzeit, Strompreis und Aufschläge ein und erhält Selbstkosten, Verkaufspreis und Gewinn. Dunkle Smart-Home-Wandpanel-Optik mit Farbverlauf, abgerundeten Karten und Pillen-Zeilen für Eingaben und Kostenaufschlüsselung, farbigem Kostenbalken, Mengenstaffel und neun Farbthemen (Violett, Blau, Grün, edles Weiß, neutrales Dunkel, Sonnenuntergang, Rot, Gold, Rosa) sowie acht Sprachen (Deutsch, Englisch, Französisch, Niederländisch, Polnisch, Tschechisch, Dänisch, Italienisch) und wählbarer Währung (EUR, USD, GBP, CHF, PLN, CZK, DKK, SEK, NOK) und automatischer Kursanpassung (EZB-Wechselkurse), Produktliste, Angebote, Auftragsbestätigungen und Rechnungen zum Drucken, Auftragsverwaltung, Auswertung mit Monatsdiagramm und Kleinunternehmergrenze, Wartungs- und Druckprotokoll, Datensicherung, Abschreibung (AfA) der Geräte, wahlweise fester Maschinenstundensatz, mehrere Drucker mit eigenen Profilen, Materialübersicht mit Druck- und Trocknungswerten, mehreren Filamenten, Import von 3MF- und G-Code-Dateien und Preisrundung; ähnlich einer Kostenrechnung für Etsy- oder eBay-Verkäufer.">
+<meta name="claude:search" content="Werkstatt-App für 3D-Druck-Verkäufer mit Startseite und Bereichen für Verkauf, Werkstatt und Wissen. Man gibt Filamentpreis, Gewicht, Druckzeit, Strompreis und Aufschläge ein und erhält Selbstkosten, Verkaufspreis und Gewinn. Dunkle Smart-Home-Wandpanel-Optik mit Farbverlauf, abgerundeten Karten und Pillen-Zeilen für Eingaben und Kostenaufschlüsselung, farbigem Kostenbalken, Mengenstaffel und neun Farbthemen (Violett, Blau, Grün, edles Weiß, neutrales Dunkel, Sonnenuntergang, Rot, Gold, Rosa) sowie acht Sprachen (Deutsch, Englisch, Französisch, Niederländisch, Polnisch, Tschechisch, Dänisch, Italienisch) und wählbarer Währung (EUR, USD, GBP, CHF, PLN, CZK, DKK, SEK, NOK) und automatischer Kursanpassung (EZB-Wechselkurse), Produktliste, Angebote, Auftragsbestätigungen und Rechnungen zum Drucken, Auftragsverwaltung, Auswertung mit Monatsdiagramm und Kleinunternehmergrenze, Wartungs- und Druckprotokoll, Datensicherung, Abschreibung (AfA) der Geräte, wahlweise fester Maschinenstundensatz, mehrere Drucker mit eigenen Profilen, Materialübersicht mit Druck- und Trocknungswerten, mehreren Filamenten, Import von 3MF- und G-Code-Dateien mit Plattenauswahl, Filamentfarben und Vorschaubild und Preisrundung; ähnlich einer Kostenrechnung für Etsy- oder eBay-Verkäufer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f6f6f4;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--bd:#dcdcd6;--ac:#0a7d5a;--acbg:#e3f4ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -363,6 +363,20 @@ img.cimg{display:block}
 .setbox .themes{margin:0}
 body[data-th='weiss'] .hint,body[data-th='weiss'] .qrow,body[data-th='weiss'] .mrow,body[data-th='weiss'] .chk2{border-bottom-color:#e4e0d8}
 body[data-th='weiss'] .cimg{background:#f1eee8}
+
+.frow{grid-template-columns:18px minmax(0,1fr) minmax(0,1fr) auto!important;align-items:center}
+.fdot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:inline-block;flex:none}
+#impbox{margin-top:10px}
+#impbox:empty{display:none}
+.ibox{background:rgba(0,0,0,.28);border-radius:18px;padding:12px 14px}
+.ibox .ihd{display:flex;gap:12px;align-items:center}
+.ibox img{width:84px;height:84px;object-fit:contain;border-radius:12px;background:rgba(255,255,255,.06);flex:none}
+.ibox .ifl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px}
+.ibox .ifl span{display:flex;align-items:center;gap:6px}
+.ibox .chips{margin-top:8px}
+.dropon{outline:2px dashed #e0a020;outline-offset:4px}
+body[data-th='weiss'] .ibox{background:#f1eee8}
+body[data-th='weiss'] .fdot{border-color:rgba(0,0,0,.3)}
 </style>
 </head>
 <body data-th="gold">
@@ -386,7 +400,7 @@ body[data-th='weiss'] .cimg{background:#f1eee8}
   <label>Stückzahl<input id="qty" type="number" inputmode="decimal" value="1"></label>
   <label>Nachbearbeitung (Min.)<input id="nach" type="number" inputmode="decimal" value="10"></label>
   <div class="blk"><label>Weitere Filamente (Mehrfarbdruck)</label><div id="fils"></div><button type="button" class="btn" id="addfil">+ Filament</button></div>
-  <div class="blk"><label class="file">📂 Slicer-Datei laden (3MF / G-Code)<input type="file" id="imp" accept=".3mf,.gcode,.gco,.txt"></label><div class="sub" id="impmsg"></div></div>
+  <div class="blk"><label class="file">📂 Slicer-Datei laden (3MF / G-Code)<input type="file" id="imp" accept=".3mf,.gcode,.gco,.txt"></label><div class="sub" id="impmsg"></div><div id="impbox"></div></div>
   <div class="blk"><label>Gespeicherte Produkte (zum Laden antippen)</label><div class="prow2"><input id="pname" type="text"><button type="button" class="btn" id="psave">Speichern</button></div><div id="plist"></div></div>
  </div>
 </div>
@@ -547,20 +561,27 @@ function parseGcode(t){var g=[],sec=0,m;m=/filament used \[g\]\s*[=:]\s*([\d.,\s
 [/total estimated time\s*[=:]\s*([^\r\n;]+)/i,/estimated printing time \(normal mode\)\s*[=:]\s*([^\r\n;]+)/i,/model printing time\s*[=:]\s*([^\r\n;]+)/i].forEach(function(re){if(!sec){var q=re.exec(t);if(q)sec=parseTime(q[1])}});if(!sec){m=/^;TIME:(\d+)/m.exec(t);if(m)sec=+m[1]}
 return g.length||sec?{g:g,sec:sec}:null}
 function parseSlice(x){var doc=new DOMParser().parseFromString(x,"text/xml"),pl=doc.querySelector("plate")||doc,sec=0,g=[];pl.querySelectorAll("metadata").forEach(function(e){if(e.getAttribute("key")==="prediction")sec=+e.getAttribute("value")||sec});pl.querySelectorAll("filament").forEach(function(e){var u=parseFloat(e.getAttribute("used_g"));if(u>0)g.push(u)});return g.length||sec?{g:g,sec:sec}:null}
-async function readZip(buf){var dv=new DataView(buf),u8=new Uint8Array(buf),e=-1;for(var i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-70000);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}if(e<0)return null;var cnt=dv.getUint16(e+10,true),off=dv.getUint32(e+16,true),out=[];for(var k=0;k<cnt;k++){if(dv.getUint32(off,true)!==0x02014b50)break;var nl=dv.getUint16(off+28,true),el=dv.getUint16(off+30,true),cl=dv.getUint16(off+32,true);out.push({name:new TextDecoder().decode(u8.subarray(off+46,off+46+nl)),meth:dv.getUint16(off+10,true),csz:dv.getUint32(off+20,true),lho:dv.getUint32(off+42,true)});off+=46+nl+el+cl}return{u8:u8,dv:dv,files:out}}
+async function readZip(buf){var dv=new DataView(buf),u8=new Uint8Array(buf),L=buf.byteLength,e=-1,M=4294967295,q=function(o){return dv.getUint32(o,true)+dv.getUint32(o+4,true)*4294967296};
+for(var i=L-22;i>=Math.max(0,L-70000);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}if(e<0)return null;
+var cnt=dv.getUint16(e+10,true),off=dv.getUint32(e+16,true);
+if((cnt===65535||off===M)&&e>=20&&dv.getUint32(e-20,true)===0x07064b50){var z64=q(e-20+8);if(z64+56<=L&&dv.getUint32(z64,true)===0x06064b50){cnt=q(z64+32);off=q(z64+48)}}
+var out=[];for(var k=0;k<cnt&&off+46<=L;k++){if(dv.getUint32(off,true)!==0x02014b50)break;var nl=dv.getUint16(off+28,true),el=dv.getUint16(off+30,true),cl=dv.getUint16(off+32,true),csz=dv.getUint32(off+20,true),usz=dv.getUint32(off+24,true),lho=dv.getUint32(off+42,true);
+if(csz===M||usz===M||lho===M){var x=off+46+nl,xe=x+el;while(x+4<=xe){var id=dv.getUint16(x,true),sz=dv.getUint16(x+2,true);if(id===1){var y=x+4;if(usz===M){usz=q(y);y+=8}if(csz===M){csz=q(y);y+=8}if(lho===M){lho=q(y);y+=8}break}x+=4+sz}}
+out.push({name:new TextDecoder().decode(u8.subarray(off+46,off+46+nl)),meth:dv.getUint16(off+10,true),csz:csz,lho:lho});off+=46+nl+el+cl}
+return{u8:u8,dv:dv,files:out}}
 async function zipText(z,f){var l=f.lho,nl=z.dv.getUint16(l+26,true),el=z.dv.getUint16(l+28,true),s=l+30+nl+el,d=z.u8.subarray(s,s+f.csz);if(f.meth===0)return new TextDecoder().decode(d);var ds=new DecompressionStream("deflate-raw"),w=ds.writable.getWriter();w.write(d);w.close();return await new Response(ds.readable).text()}
 async function importFile(f){var msg=$("impmsg"),r=null;msg.textContent="…";try{var nm=f.name.toLowerCase();if(/\.3mf$/.test(nm)){var z=await readZip(await f.arrayBuffer());if(z){var si=z.files.filter(function(x){return /slice_info\.config$/i.test(x.name)})[0];if(si)r=parseSlice(await zipText(z,si));if(!r){var gc=z.files.filter(function(x){return /\.gcode$/i.test(x.name)})[0];if(gc){var t=await zipText(z,gc);r=parseGcode(t.slice(0,300000)+"\n"+t.slice(-300000))}}}}else{var hd=await f.slice(0,300000).text(),tl=f.size>600000?await f.slice(f.size-300000).text():"";r=parseGcode(hd+"\n"+tl)}}catch(e){r=null}
 if(!r){msg.textContent=tr("Keine Werte in der Datei gefunden");return}
 var base=n("fil")/rate(CUR),tot=0,txt=[];if(r.g.length){$("gew").value=String(Math.round(r.g[0]*10)/10);FIL=r.g.slice(1).map(function(x){return{g:Math.round(x*10)/10,p:base}});r.g.forEach(function(x){tot+=x});txt.push((Math.round(tot*10)/10)+" g")}
 if(r.sec){var mm=Math.round(r.sec/60);$("h").value=Math.floor(mm/60);$("m").value=mm%60;txt.push(Math.floor(mm/60)+" h "+mm%60+" min")}
 renderFil();upd();msg.textContent=tr("Aus Datei übernommen")+": "+txt.join(" · ")}
-function initExtra(){try{if(Array.isArray(window.__fils))FIL=window.__fils.filter(function(f){return f&&isFinite(f.g)&&isFinite(f.p)}).map(function(f){return{g:+f.g,p:+f.p}})}catch(e){FIL=[]}
+function initExtra(){try{if(Array.isArray(window.__fils))FIL=window.__fils.filter(function(f){return f&&isFinite(f.g)&&isFinite(f.p)}).map(function(f){return{g:+f.g,p:+f.p,t:f.t||"",c:f.c||""}})}catch(e){FIL=[]}
 $("fils").addEventListener("input",function(e){var t=e.target,i=+t.dataset.i,v=parseFloat(String(t.value).replace(",","."))||0;if(!FIL[i])return;if(t.dataset.k==="g")FIL[i].g=v;else FIL[i].p=v/rate(CUR);upd()});
 $("fils").addEventListener("click",function(e){var t=e.target;if(t.dataset&&t.dataset.del!==undefined){FIL.splice(+t.dataset.del,1);renderFil();upd()}});
 $("addfil").addEventListener("click",function(){FIL.push({g:0,p:n("fil")/rate(CUR)});renderFil();upd()});
 $("psave").addEventListener("click",saveProduct);
 $("plist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.d!==undefined){PROD.splice(+b.dataset.d,1);persistProd();renderProd()}else if(b.dataset.l!==undefined)loadProduct(+b.dataset.l)});
-$("imp").addEventListener("change",function(){var f=this.files&&this.files[0];if(f)importFile(f);this.value=""})}
+$("imp").addEventListener("change",function(){var fs=this.files?Array.prototype.slice.call(this.files):[];if(fs.length)importFiles(fs);this.value=""})}
 function setCurrency(c){CUR=c;try{localStorage.setItem("druckkalk-cur",c)}catch(e){}applyMoney();setLang(LANG);save()}
 function symOf(){try{SYM=new Intl.NumberFormat(LOC[LANG]||"de-DE",{style:"currency",currency:CUR,currencyDisplay:"narrowSymbol"}).formatToParts(0).filter(function(p){return p.type==="currency"})[0].value}catch(e){SYM="€"}}
 function tr(s){var X=window.TX;if(LANG!=="de"&&X&&X[LANG]&&X[LANG][s]!==undefined)return X[LANG][s];var m=MAP[s];if(m===undefined&&LANG!=="de"&&X&&X.en&&X.en[s]!==undefined)return X.en[s];if(m!==undefined)return m;var j=s.indexOf(" (");if(j>0&&MAP[s.slice(0,j)]!==undefined)return MAP[s.slice(0,j)]+s.slice(j);return s}
@@ -980,11 +1001,66 @@ else if(b.dataset.wdel){if(DELP===t.id){WTK=WTK.filter(function(x){return x.id!=
 $("v-warteschlange").addEventListener("change",function(e){var t=e.target;if(!t.dataset.qst)return;var r=t.closest(".qrow"),o=r&&byId(ORD,r.dataset.id);if(!o)return;o.st=t.value;saveOrd();setTimeout(renderQueue,0)});
 $("v-fehler").addEventListener("input",function(e){if(e.target.id==="fsq"){FQ=e.target.value;$("flist").innerHTML=troubleList()}});
 $("v-checkliste").addEventListener("change",function(e){var t=e.target;if(!t.dataset.ck)return;if(t.checked)CKS[t.dataset.ck]=1;else delete CKS[t.dataset.ck];sset("druckkalk-check",CKS);setTimeout(renderCheck,0)})}
+
+(function(){var X={"en": {"Platte": "Plate", "Alle Platten": "All plates", "Produkte angelegt": "products created", "Datei hierher ziehen oder antippen": "Drop a file here or tap", "Material erkannt": "Material detected", "Vorschaubild für den Katalog übernommen": "Preview image saved for the catalogue"}, "fr": {"Platte": "Plateau", "Alle Platten": "Tous les plateaux", "Produkte angelegt": "produits créés", "Datei hierher ziehen oder antippen": "Déposez un fichier ici ou touchez", "Material erkannt": "Matériau détecté", "Vorschaubild für den Katalog übernommen": "Aperçu enregistré pour le catalogue"}, "nl": {"Platte": "Plaat", "Alle Platten": "Alle platen", "Produkte angelegt": "producten aangemaakt", "Datei hierher ziehen oder antippen": "Sleep een bestand hierheen of tik", "Material erkannt": "Materiaal herkend", "Vorschaubild für den Katalog übernommen": "Voorbeeld opgeslagen voor de catalogus"}, "pl": {"Platte": "Płyta", "Alle Platten": "Wszystkie płyty", "Produkte angelegt": "produktów utworzono", "Datei hierher ziehen oder antippen": "Przeciągnij plik tutaj lub dotknij", "Material erkannt": "Wykryto materiał", "Vorschaubild für den Katalog übernommen": "Miniatura zapisana w katalogu"}, "cs": {"Platte": "Deska", "Alle Platten": "Všechny desky", "Produkte angelegt": "produktů vytvořeno", "Datei hierher ziehen oder antippen": "Přetáhněte soubor sem nebo klepněte", "Material erkannt": "Rozpoznán materiál", "Vorschaubild für den Katalog übernommen": "Náhled uložen do katalogu"}, "da": {"Platte": "Plade", "Alle Platten": "Alle plader", "Produkte angelegt": "produkter oprettet", "Datei hierher ziehen oder antippen": "Træk en fil hertil eller tryk", "Material erkannt": "Materiale genkendt", "Vorschaubild für den Katalog übernommen": "Eksempelbillede gemt til kataloget"}, "it": {"Platte": "Piatto", "Alle Platten": "Tutti i piatti", "Produkte angelegt": "prodotti creati", "Datei hierher ziehen oder antippen": "Trascina qui un file o tocca", "Material erkannt": "Materiale rilevato", "Vorschaubild für den Katalog übernommen": "Anteprima salvata nel catalogo"}};for(var l in X){TX[l]=TX[l]||{};for(var k in X[l])TX[l][k]=X[l][k]}})();
+var LX2={"err":{"de":"Die Datei konnte in diesem Browser nicht gelesen werden","en":"The file could not be read in this browser"},"nozip":{"de":"Die Datei ist keine gültige 3MF-Datei.","en":"The file is not a valid 3MF file."},"nodata": {"de": "Keine Slice-Daten gefunden. Tipp: In Bambu Studio die Platte slicen und als geslicte Datei (.gcode.3mf) exportieren, oder den G-Code speichern.", "en": "No slice data found. Tip: slice the plate in Bambu Studio and export it as a sliced file (.gcode.3mf), or save the G-code."}, "abf": {"de": "Das Gewicht aus dem Slicer enthält in der Regel schon Stützen und Spülmaterial. Prüfe deshalb das Feld „Support/Purge-Abfall“, damit nichts doppelt gerechnet wird.", "en": "The slicer weight usually already includes supports and purge material. Check the “Support/purge waste” field so nothing is counted twice."}},IMP=null;
+function cleanName(n){return String(n||"").replace(/\.(gcode\.3mf|3mf|gcode|gco|txt)$/i,"").replace(/[_-]?plate[_-]?\d+$/i,"").replace(/[_]+/g," ").trim()}
+function matKey(t){t=String(t||"").toUpperCase();if(/^(PLA)/.test(t))return "pla";if(/^(PETG|PCTG|PET)/.test(t))return t.indexOf("CF")>=0&&t.indexOf("PET-")===0?"pc":"petg";if(/^TPU/.test(t))return "petg";if(/^(ABS|ASA|HIPS)/.test(t))return "abs";if(/^(PC|PA|PAHT|PPA|PPS)/.test(t))return "pc";return ""}
+function fmtSec(sec){var mm=Math.round((+sec||0)/60);return Math.floor(mm/60)+" h "+(mm%60)+" min"}
+function sliceInfo(x){var doc=new DOMParser().parseFromString(x,"text/xml"),out=[];doc.querySelectorAll("plate").forEach(function(pl,i){var o={idx:i+1,sec:0,fil:[]};pl.querySelectorAll("metadata").forEach(function(e){var k=e.getAttribute("key"),v=e.getAttribute("value");if(k==="index")o.idx=+v||o.idx;if(k==="prediction")o.sec=+v||0;if(k==="weight")o.w=parseFloat(v)||0});
+pl.querySelectorAll("filament").forEach(function(e){var g=parseFloat(e.getAttribute("used_g"));if(g>0)o.fil.push({id:e.getAttribute("id")||String(o.fil.length+1),g:g,t:e.getAttribute("type")||"",c:e.getAttribute("color")||""})});if(!o.fil.length&&o.w>0)o.fil.push({id:"1",g:o.w,t:"",c:""});if(o.sec||o.fil.length)out.push(o)});return out}
+function gcodeInfo(t){var g=[],sec=0,m,ty=[],co=[];m=/filament used \[g\]\s*[=:]\s*([\d.,\s]+)/i.exec(t);if(m)g=m[1].split(",").map(function(x){return parseFloat(x)||0});if(!g.length){m=/total filament weight \[g\]\s*[=:]\s*([\d.]+)/i.exec(t);if(m)g=[parseFloat(m[1])]}
+m=/;\s*filament_type\s*=\s*([^\r\n]+)/i.exec(t);if(m)ty=m[1].split(";").map(function(x){return x.trim()});m=/;\s*filament_colou?r\s*=\s*([^\r\n]+)/i.exec(t);if(m)co=m[1].split(";").map(function(x){return x.trim()});
+[/total estimated time\s*[=:]\s*([^\r\n;]+)/i,/estimated printing time \(normal mode\)\s*[=:]\s*([^\r\n;]+)/i,/model printing time\s*[=:]\s*([^\r\n;]+)/i].forEach(function(re){if(!sec){var q=re.exec(t);if(q)sec=parseTime(q[1])}});if(!sec){m=/^;TIME:(\d+)/m.exec(t);if(m)sec=+m[1]}
+var fil=[];g.forEach(function(x,i){if(x>0)fil.push({id:String(i+1),g:x,t:ty[i]||"",c:/^#[0-9a-f]{6}/i.test(co[i]||"")?co[i].slice(0,7):""})});return (fil.length||sec)?[{idx:1,sec:sec,fil:fil}]:[]}
+async function zipBytes(z,f){var l=f.lho,nl=z.dv.getUint16(l+26,true),el=z.dv.getUint16(l+28,true),st=l+30+nl+el,d=z.u8.subarray(st,st+f.csz);if(f.meth===0)return d.slice();var ds=new DecompressionStream("deflate-raw"),w=ds.writable.getWriter();w.write(d);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer())}
+function blobToJpeg(b){return new Promise(function(res){readImg(b,function(u){res(u)})})}
+async function parseFile(f){var nm=f.name.toLowerCase(),plates=[],thumbs={},diag="";
+if(/\.3mf$/.test(nm)){var z=await readZip(await f.arrayBuffer());if(!z)diag="zip";if(z){diag=z.files.some(function(x){return /slice_info\.config$/i.test(x.name)})?"plates":"model";var si=z.files.filter(function(x){return /slice_info\.config$/i.test(x.name)})[0];if(si)plates=sliceInfo(await zipText(z,si));
+if(!plates.length){var gc=z.files.filter(function(x){return /\.gcode$/i.test(x.name)})[0];if(gc){var t=await zipText(z,gc);plates=gcodeInfo(t.slice(0,300000)+"\n"+t.slice(-300000))}}
+for(var i=0;i<plates.length;i++){var pi=plates[i].idx,th=z.files.filter(function(x){return new RegExp("Metadata/plate_"+pi+"\\.png$","i").test(x.name)})[0];if(th){try{var u=await blobToJpeg(new Blob([await zipBytes(z,th)],{type:"image/png"}));if(u)thumbs[pi]=u}catch(e){}}}}}
+else{var hd=await f.slice(0,300000).text(),tl=f.size>600000?await f.slice(f.size-300000).text():"";plates=gcodeInfo(hd+"\n"+tl)}
+return{name:cleanName(f.name),plates:plates,thumbs:thumbs,diag:diag}}
+function combine(pls){var o={idx:0,sec:0,fil:[]},by={};pls.forEach(function(p){o.sec+=p.sec;p.fil.forEach(function(f){var k=f.id+"|"+f.t+"|"+f.c;if(!by[k]){by[k]={id:f.id,g:0,t:f.t,c:f.c};o.fil.push(by[k])}by[k].g+=f.g})});return o}
+function selPlate(){if(!IMP)return null;return IMP.sel==="all"?combine(IMP.plates):IMP.plates.filter(function(p){return p.idx===IMP.sel})[0]||IMP.plates[0]}
+function mainFirst(fil){return fil.slice().sort(function(a,b){return b.g-a.g})}
+function applyImp(){var pl=selPlate();if(!pl)return;var base=n("fil")/rate(CUR),fl=mainFirst(pl.fil),info=[];
+if(fl.length){$("gew").value=String(Math.round(fl[0].g*10)/10);IMP.main={t:fl[0].t,c:fl[0].c};FIL=fl.slice(1).map(function(x){return{g:Math.round(x.g*10)/10,p:base,t:x.t,c:x.c}})}
+if(pl.sec){var mm=Math.round(pl.sec/60);$("h").value=Math.floor(mm/60);$("m").value=mm%60}
+var mk2=fl.length?matKey(fl[0].t):"";if(mk2&&$("mat").value!=="custom"&&$("mat").value!==mk2){$("mat").value=mk2;$("mat").dispatchEvent(new Event("change"));info.push(tr("Material erkannt")+": "+fl[0].t)}
+if(IMP.name&&!$("pname").value.trim())$("pname").value=IMP.name;
+renderFil();upd();IMP.info=info;renderImp()}
+function renderImp(){var el=$("impbox");if(!el)return;if(!IMP){el.innerHTML="";return}var pl=selPlate(),th=IMP.sel==="all"?IMP.thumbs[(IMP.plates[0]||{}).idx]:IMP.thumbs[pl?pl.idx:1],tot=0;(pl?pl.fil:[]).forEach(function(f){tot+=f.g});
+var h='<div class="ibox"><div class="ihd">'+(th?'<img src="'+th+'" alt="">':'')+'<div><b>📂 '+esc(IMP.name||"")+'</b><div class="sub">'+(pl?fmtSec(pl.sec)+' · '+num(tot,1)+' g':'')+'</div>'+(IMP.info&&IMP.info.length?'<div class="sub">'+esc(IMP.info.join(" · "))+'</div>':'')+'</div></div>';
+if(IMP.plates.length>1)h+='<div class="chips">'+IMP.plates.map(function(p){return '<button type="button" data-ip="'+p.idx+'" class="'+(IMP.sel===p.idx?"on":"")+'">'+esc(tr("Platte"))+' '+p.idx+' <small>'+fmtSec(p.sec)+'</small></button>'}).join("")+'<button type="button" data-ip="all" class="'+(IMP.sel==="all"?"on":"")+'">'+esc(tr("Alle Platten"))+'</button></div>';
+if(pl&&pl.fil.length)h+='<div class="ifl">'+mainFirst(pl.fil).map(function(f){return '<span><i class="fdot" style="background:'+esc(f.c||"transparent")+'"></i>'+esc(f.t||"?")+' · '+num(f.g,1)+' g</span>'}).join("")+'</div>';
+h+='<div class="sub nt">'+esc(L2(LX2.abf))+'</div></div>';el.innerHTML=h}
+async function importFiles(files){var msg=$("impmsg");if(!files||!files.length)return;msg.textContent="…";
+if(files.length===1){var r=null,er="";try{r=await parseFile(files[0])}catch(e){r=null;er=String(e&&e.message||e)}
+if(!r||!r.plates.length){IMP=null;renderImp();var why=er?L2(LX2.err)+" ("+er+")":(r&&r.diag==="zip")?L2(LX2.nozip):L2(LX2.nodata);msg.textContent=tr("Keine Werte in der Datei gefunden")+". "+why;return}
+IMP={name:r.name,plates:r.plates,thumbs:r.thumbs,sel:r.plates[0].idx};$("pname").value=r.name;applyImp();msg.textContent=tr("Aus Datei übernommen");return}
+var made=0,base=n("fil")/rate(CUR);for(var i=0;i<files.length;i++){var q=null;try{q=await parseFile(files[i])}catch(e){q=null}if(!q||!q.plates.length)continue;
+var pl=combine(q.plates),fl=mainFirst(pl.fil),mm=Math.round(pl.sec/60),nm=q.name||("#"+(PROD.length+1));
+var o={n:nm,gew:String(fl.length?Math.round(fl[0].g*10)/10:0),abf:$("abf").value,h:String(Math.floor(mm/60)),m:String(mm%60),qty:"1",nach:$("nach").value,fil:fl.slice(1).map(function(x){return{g:Math.round(x.g*10)/10,p:base,t:x.t,c:x.c}})};
+var ix=PROD.map(function(p){return p.n}).indexOf(nm);if(ix>=0){o.d=PROD[ix].d;PROD[ix]=o}else PROD.push(o);
+var t0=q.thumbs[(q.plates[0]||{}).idx];if(t0){try{if(!localStorage.getItem(imgKey(o)))localStorage.setItem(imgKey(o),t0)}catch(e){}}made++}
+persistProd();renderProd();msg.innerHTML=made+' '+esc(tr("Produkte angelegt"))+' · <a href="#katalog">'+esc(tr("Produktkatalog"))+'</a>'}
+function renderFil(){var el=$("fils");el.innerHTML="";FIL.forEach(function(f,i){var r=mk("div",{className:"frow"}),d=mk("span",{className:"fdot",title:f.t||""}),a=mk("input",{type:"number",inputMode:"decimal",placeholder:"g",value:String(f.g)}),b=mk("input",{type:"number",inputMode:"decimal",placeholder:SYM+"/kg",value:fmtM("fil",f.p*rate(CUR))}),x=mk("button",{type:"button",textContent:"×"});
+d.style.background=f.c||"transparent";if(!f.c)d.style.visibility="hidden";a.dataset.i=i;a.dataset.k="g";b.dataset.i=i;b.dataset.k="p";x.dataset.del=i;r.appendChild(d);r.appendChild(a);r.appendChild(b);r.appendChild(x);el.appendChild(r)})}
+function saveProduct(){var nm=$("pname").value.trim()||("#"+(PROD.length+1)),i=PROD.map(function(p){return p.n}).indexOf(nm),o={n:nm,gew:$("gew").value,abf:$("abf").value,h:$("h").value,m:$("m").value,qty:$("qty").value,nach:$("nach").value,fil:JSON.parse(JSON.stringify(FIL))};
+if(i>=0&&PROD[i].d)o.d=PROD[i].d;if(i>=0)PROD[i]=o;else PROD.push(o);persistProd();
+if(IMP&&IMP.name&&cleanName(nm)===IMP.name){var pl=selPlate(),th=IMP.sel==="all"?IMP.thumbs[(IMP.plates[0]||{}).idx]:IMP.thumbs[pl?pl.idx:1];if(th){try{if(!localStorage.getItem(imgKey(o))){localStorage.setItem(imgKey(o),th);toast(tr("Vorschaubild für den Katalog übernommen"))}}catch(e){toast(tr("Speicher voll"))}}}
+$("pname").value="";renderProd()}
+function impInit(){var inp=$("imp");inp.multiple=true;
+$("impbox").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!b.dataset.ip||!IMP)return;IMP.sel=b.dataset.ip==="all"?"all":+b.dataset.ip;applyImp()});
+var card=$("gew").closest(".card");if(card){["dragenter","dragover"].forEach(function(ev){card.addEventListener(ev,function(e){if(e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],"Files")>=0){e.preventDefault();card.classList.add("dropon")}})});
+card.addEventListener("dragleave",function(e){if(e.target===card)card.classList.remove("dropon")});
+card.addEventListener("drop",function(e){if(!e.dataTransfer||!e.dataTransfer.files||!e.dataTransfer.files.length)return;e.preventDefault();card.classList.remove("dropon");importFiles(Array.prototype.slice.call(e.dataTransfer.files))})}}
 (function(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nd;while(nd=w.nextNode()){var pt=nd.parentNode.tagName;if(pt==="SCRIPT"||pt==="STYLE")continue;var s=nd.nodeValue,t=s.trim(),i=DEK.indexOf(t);if(i>=0)NODES.push({n:nd,i:i,a:s.slice(0,s.indexOf(t)),b:s.slice(s.indexOf(t)+t.length)})}
 var l="";try{l=localStorage.getItem("druckkalk-lang")||""}catch(e){}
 if(!l){var b=(navigator.language||"de").slice(0,2);l=(b==="de"||T[b])?b:"en"}
 var c="EUR";try{c=localStorage.getItem("druckkalk-cur")||"EUR"}catch(e){}CUR=c;$("cur").value=CUR;applyMoney();$("cur").addEventListener("change",function(){setCurrency($("cur").value)});
-$("lang").value=l;$("lang").addEventListener("change",function(){setLang($("lang").value)});initExtra();appInit();quoInit();prInit();matInit();x4Init();setLang(l);loadRates()})();
+$("lang").value=l;$("lang").addEventListener("change",function(){setLang($("lang").value)});initExtra();appInit();quoInit();prInit();matInit();x4Init();impInit();setLang(l);loadRates()})();
 post();
 </script>
 </body>

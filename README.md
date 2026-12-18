@@ -250,6 +250,23 @@ Für Angebote gibt es ein Angebot, für Aufträge eine Auftragsbestätigung und 
 
 Die Vorlage ersetzt keine Steuerberatung.
 
+## Import aus Bambu Studio und anderen Slicern
+
+Im Kalkulator unter „Das Teil“ lädst du eine oder mehrere Slicer-Dateien. Auf dem PC kannst du die Dateien auch einfach auf die Karte ziehen.
+
+- **Geslicte 3MF (`.gcode.3mf`):** liest pro Druckplatte Druckzeit, Filamentgewicht, Filamenttyp und Farbe aus `Metadata/slice_info.config` sowie das Vorschaubild `Metadata/plate_N.png`. Bei mehreren Platten wählst du eine Platte oder „Alle Platten“.
+- **G-Code (`.gcode`):** liest Druckzeit, Gewicht pro Filament sowie Typ und Farbe aus dem Kopf- und Konfigurationsblock (Bambu Studio, OrcaSlicer, PrusaSlicer und ähnliche).
+- **ZIP64:** Bambu Studio speichert 3MF-Dateien im ZIP64-Format; der Import liest normales ZIP und ZIP64.
+- **Nicht geslicte 3MF:** enthält keine Druckdaten. Die App zeigt dann einen Hinweis, die Platte in Bambu Studio zu slicen und als geslicte Datei zu exportieren.
+
+Beim Import mit einer Datei werden Gewicht (schwerstes Filament als Hauptfilament), weitere Filamente mit Farbpunkt, Druckzeit und Produktname (aus dem Dateinamen) eingetragen. Das Material wird anhand des Filamenttyps gesetzt (PLA, PETG/TPU, ABS/ASA, PC/PA), außer du nutzt „Eigener Wert“ für die Leistung. Speicherst du das Teil danach als Produkt, wird das Vorschaubild als Katalogfoto übernommen.
+
+Mit mehreren Dateien auf einmal legt die App direkt je Datei ein Produkt an (alle Platten zusammengerechnet, mit Vorschaubild), ohne den Kalkulator zu verändern.
+
+Das Slicer-Gewicht enthält in der Regel schon Stützen und Spülmaterial. Prüfe deshalb das Feld „Support/Purge-Abfall“, damit nichts doppelt gerechnet wird.
+
+Eine direkte Verbindung zum Drucker oder zu Bambu Studio ist nicht möglich: Bambu Lab lässt Fremdsoftware nur über Bambu Connect oder im Entwicklermodus (nur LAN) zu, und eine Webseite kann keine direkte MQTT-Verbindung zum Drucker aufbauen.
+
 ## Aufträge
 
 Im Kalkulator legt der Knopf „Als Auftrag übernehmen“ die aktuelle Berechnung als Auftrag an: Produktname (aus dem Feld „Produktname“ der Produktliste, sonst „Auftrag n“), Menge, Preis pro Stück, Gesamtpreis, Versand, Gewinn, Materialverbrauch und Druckzeit werden dabei festgehalten. Spätere Änderungen im Kalkulator ändern bestehende Aufträge nicht.
