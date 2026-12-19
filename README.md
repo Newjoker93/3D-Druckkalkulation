@@ -4,12 +4,14 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 
 ## Version
 
-Aktuelle Version: **3.4.0** (18.12.2026)
+Aktuelle Version: **3.4.2** (19.12.2026)
 
-Die Versionsnummer steht in der App unter dem Titel und unter Einstellungen → Über diese App.
+Die Versionsnummer steht in der App unter Einstellungen → Über diese App.
 
 ### Änderungsverlauf
 
+- **3.4.2** (19.12.2026): Titel und Untertitel in der Handy-Ansicht mittig
+- **3.4.1** (18.12.2026): Versionsnummer unter dem Titel entfernt (steht weiter unter Einstellungen → Über diese App); Drucker-Symbol neben dem Titel entfernt; Deutlichere Trennlinie zwischen Titel und Menüleiste
 - **3.4.0** (18.12.2026): Bereich „Über diese App“ in den Einstellungen mit Versionsnummer, Änderungsverlauf und Anleitung (README); Versionsnummer unter dem Titel
 - **3.3.0** (18.12.2026): Neue Fehlerleiste: rote Fehler und orange Warnungen fahren vom oberen Rand herein; Alle Fehlermeldungen laufen über die Leiste, auch bisher stille Fehler (Speicher voll, ungültiger Preis, leere Wartungsaufgabe)
 - **3.2.0** (18.12.2026): Import liest 3MF-Dateien im ZIP64-Format von Bambu Studio; Klarere Beschriftung „Geslicte Datei laden“ und eigene Meldung für nicht geslicte Projektdateien
