@@ -4,12 +4,14 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 
 ## Version
 
-Aktuelle Version: **3.4.2** (19.12.2026)
+Aktuelle Version: **3.6.0** (20.12.2026)
 
 Die Versionsnummer steht in der App unter Einstellungen → Über diese App.
 
 ### Änderungsverlauf
 
+- **3.6.0** (20.12.2026): Eigene Strich-Symbole statt Emojis in Menüleiste, Pfadzeile, Bereichskacheln, Überschriften, Schnellzugriffen und den Knöpfen der Preiskarte; Die Symbole nehmen die Farbe des gewählten Farbthemas an; Symbole aus Tabler Icons (MIT-Lizenz), direkt eingebaut und offline nutzbar
+- **3.5.0** (19.12.2026): Schmalerer Kopfbereich auf allen Unterseiten, der große Titel steht nur noch auf der Startseite; Die Bereichsleiste bleibt beim Scrollen oben stehen; Mitlaufende Preisleiste im Kalkulator mit Preis und Gewinn pro Stück; Feine Linien statt Balken neben den Kartenüberschriften; Einstellungen im Kalkulator in fünf aufklappbare Gruppen mit Kurzübersicht aufgeteilt; Startseite: Titel „Übersicht“, Hinweis für den Einstieg, gleichmäßige Kacheln und Schnellzugriffe; Gleich breite Knöpfe „Als Auftrag/Angebot übernehmen“, Beträge mit gleich breiten Ziffern, flachere Eingabefelder auf dem Handy
 - **3.4.2** (19.12.2026): Titel und Untertitel in der Handy-Ansicht mittig
 - **3.4.1** (18.12.2026): Versionsnummer unter dem Titel entfernt (steht weiter unter Einstellungen → Über diese App); Drucker-Symbol neben dem Titel entfernt; Deutlichere Trennlinie zwischen Titel und Menüleiste
 - **3.4.0** (18.12.2026): Bereich „Über diese App“ in den Einstellungen mit Versionsnummer, Änderungsverlauf und Anleitung (README); Versionsnummer unter dem Titel
@@ -72,7 +74,7 @@ Die Versionsnummer steht in der App unter Einstellungen → Über diese App.
 
 ## Aufbau
 
-Die App öffnet mit der **Startseite**. Oben gibt es immer die Leiste Start · Verkauf · Werkstatt · Wissen · Einstellungen, darunter eine Pfadzeile (zum Beispiel „Start › Verkauf › Aufträge“), über die du zurückspringst.
+Die App öffnet mit der **Startseite**. Oben gibt es immer die Leiste Start · Verkauf · Werkstatt · Wissen · Einstellungen, darunter eine Pfadzeile (zum Beispiel „Start › Verkauf › Aufträge“), über die du zurückspringst. Der große Titel steht nur auf der Startseite, auf allen anderen Seiten ist der Kopfbereich schmaler. Sobald du nach unten scrollst, bleibt die Leiste mit den Bereichen oben am Bildschirmrand stehen. Die Symbole in Menüleiste, Pfadzeile, Kacheln und Überschriften nehmen die Farbe des gewählten Farbthemas an.
 
 | Bereich | Unterseiten |
 |---|---|
@@ -86,7 +88,7 @@ Jede Seite hat eine eigene Adresse wie `…/#auftraege` oder `…/#wartung`, die
 
 ## Startseite
 
-Kennzahlen: offene Aufträge, fällige Termine der nächsten 7 Tage, Umsatz im laufenden Monat, offene Rechnungen und fällige Wartungen. Darunter stehen Hinweise, jeweils mit Link: überfällige Rechnungen, überschrittene oder gefährdete Termine, fällige Wartungen, fehlende Firmendaten, Kleinunternehmergrenze ab 80 % und eine Erinnerung an die Datensicherung, wenn die letzte älter als 14 Tage ist.
+Kennzahlen: offene Aufträge, fällige Termine der nächsten 7 Tage, Umsatz im laufenden Monat, offene Rechnungen und fällige Wartungen. Solange noch kein Auftrag und kein Angebot angelegt ist, steht dort stattdessen ein kurzer Hinweis, wie du anfängst. Darunter stehen Hinweise, jeweils mit Link: überfällige Rechnungen, überschrittene oder gefährdete Termine, fällige Wartungen, fehlende Firmendaten, Kleinunternehmergrenze ab 80 % und eine Erinnerung an die Datensicherung, wenn die letzte älter als 14 Tage ist.
 
 ## Kunden
 
@@ -139,6 +141,8 @@ Auf dem iPhone: In Safari auf das Teilen-Symbol tippen und „Zum Home-Bildschir
 | Nachbearbeitung (Min.) | Arbeitszeit pro Stück (Stützen entfernen, Schleifen, Verpacken) |
 
 ### Deine Einstellungen
+
+Die Einstellungen sind in fünf Gruppen aufgeteilt, die du auf- und zuklappen kannst: Drucker & Material, Maschinenkosten & Abschreibung, Arbeit & Aufschläge, Verkauf & Versand sowie Mengenrabatt & Rüstzeit. Im zugeklappten Zustand zeigt jede Gruppe die wichtigsten Werte in einer Zeile. Welche Gruppen offen sind, merkt sich die App.
 
 | Feld | Bedeutung | Startwert |
 |---|---|---|
@@ -265,7 +269,7 @@ In einer eigenen Zeile unter Sprache und Währung wählst du zwischen Schwarz, W
 
 ## Layout
 
-Das Layout passt sich der Fensterbreite an: eine Spalte auf dem Handy und zwei Spalten ab etwa 700 Pixel. Ab etwa 1000 Pixel Fensterbreite steht oben eine breite Ergebnisleiste mit Verkaufspreis und Gewinn über die ganze Breite, darunter drei Spalten: Das Teil, Deine Einstellungen sowie Kosten pro Stück mit Mengenrabatt.
+Das Layout passt sich der Fensterbreite an: eine Spalte auf dem Handy und zwei Spalten ab etwa 700 Pixel. Ab etwa 1000 Pixel Fensterbreite steht oben eine breite Ergebnisleiste mit Verkaufspreis und Gewinn über die ganze Breite, darunter drei Spalten: Das Teil, Deine Einstellungen sowie Kosten pro Stück mit Mengenrabatt. Wenn du im Kalkulator nach unten scrollst, erscheint unten eine Leiste mit dem aktuellen Preis und Gewinn pro Stück. Ein Tipp darauf bringt dich zurück nach oben.
 
 ## Angebote
 
@@ -392,3 +396,5 @@ Dieses Programm ersetzt keine Steuer- oder Rechtsberatung. Bitte prüfe diese Pu
 ## Lizenz
 
 [Hier die gewählte Lizenz eintragen, z. B. MIT. Die Lizenzdatei `LICENSE` im Repository ablegen.]
+
+Die Symbole stammen aus [Tabler Icons](https://tabler.io/icons) (MIT-Lizenz, Copyright (c) 2020-2026 Paweł Kuna). Sie sind direkt in die Datei eingebaut und funktionieren auch offline; der Lizenztext steht am Ende der `index.html`.
