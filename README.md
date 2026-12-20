@@ -4,12 +4,13 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 
 ## Version
 
-Aktuelle Version: **3.7.1** (20.12.2026)
+Aktuelle Version: **3.7.2** (20.12.2026)
 
 Die Versionsnummer steht in der App unter Einstellungen → Über diese App.
 
 ### Änderungsverlauf
 
+- **3.7.2** (20.12.2026): Bessere Lesbarkeit in allen Farbthemen: im weißen Design waren „Neue Kalkulation“ und die Knöpfe im Einrichtungsassistenten nicht lesbar; Kräftigere Farben der Preiskarte und Preisleiste in Violett, Blau, Grün, Sonnenuntergang, Rot und Rosa, damit die weiße Schrift gut lesbar ist; Dunklere Warnleiste und Erfolgsmeldung, besser lesbare Pfadzeile und Gebührenhinweis im weißen Design
 - **3.7.1** (20.12.2026): Rote Meldung „Script error“ beim Teilen in Safari behoben: Fehler aus fremden Skripten (vom Browser oder von Erweiterungen) werden nicht mehr angezeigt
 - **3.7.0** (20.12.2026): Als App auf dem Home-Bildschirm installierbar, mit eigenem App-Symbol und Offline-Nutzung; Einrichtungsassistent beim ersten Start, jederzeit unter Einstellungen erneut startbar, mit Import einer Sicherung; Verkaufskanäle (Direktverkauf, PayPal, Etsy, eBay, Kleinanzeigen, eigener Shop) mit hinterlegten Gebühren, Kanal im Auftrag und Auswertung je Kanal
 - **3.6.0** (20.12.2026): Eigene Strich-Symbole statt Emojis in Menüleiste, Pfadzeile, Bereichskacheln, Überschriften, Schnellzugriffen und den Knöpfen der Preiskarte; Die Symbole nehmen die Farbe des gewählten Farbthemas an; Symbole aus Tabler Icons (MIT-Lizenz), direkt eingebaut und offline nutzbar
@@ -296,6 +297,8 @@ Kann die Seite die Kurse nicht abrufen (offline, Dienst nicht erreichbar oder di
 ## Farbthemen
 
 In einer eigenen Zeile unter Sprache und Währung wählst du zwischen Schwarz, Weiß, Violett, Blau, Grün, Sonnenuntergang, Rot, Gold und Rosa. Beim ersten Öffnen ist Gold voreingestellt. Die Wahl wird im Browser gespeichert.
+
+Alle Farbthemen sind auf Lesbarkeit geprüft: Texte erreichen mindestens ein Kontrastverhältnis von 4,5:1 zum Hintergrund, Symbole mindestens 3:1 (Richtwerte der WCAG). Geprüft werden alle Seiten, der Einrichtungsassistent, die Fehlerleiste, die mitlaufenden Leisten und die Dokumentvorschau.
 
 ## Layout
 
