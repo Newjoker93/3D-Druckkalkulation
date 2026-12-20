@@ -4,12 +4,13 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 
 ## Version
 
-Aktuelle Version: **3.7.0** (20.12.2026)
+Aktuelle Version: **3.7.1** (20.12.2026)
 
 Die Versionsnummer steht in der App unter Einstellungen → Über diese App.
 
 ### Änderungsverlauf
 
+- **3.7.1** (20.12.2026): Rote Meldung „Script error“ beim Teilen in Safari behoben: Fehler aus fremden Skripten (vom Browser oder von Erweiterungen) werden nicht mehr angezeigt
 - **3.7.0** (20.12.2026): Als App auf dem Home-Bildschirm installierbar, mit eigenem App-Symbol und Offline-Nutzung; Einrichtungsassistent beim ersten Start, jederzeit unter Einstellungen erneut startbar, mit Import einer Sicherung; Verkaufskanäle (Direktverkauf, PayPal, Etsy, eBay, Kleinanzeigen, eigener Shop) mit hinterlegten Gebühren, Kanal im Auftrag und Auswertung je Kanal
 - **3.6.0** (20.12.2026): Eigene Strich-Symbole statt Emojis in Menüleiste, Pfadzeile, Bereichskacheln, Überschriften, Schnellzugriffen und den Knöpfen der Preiskarte; Die Symbole nehmen die Farbe des gewählten Farbthemas an; Symbole aus Tabler Icons (MIT-Lizenz), direkt eingebaut und offline nutzbar
 - **3.5.0** (19.12.2026): Schmalerer Kopfbereich auf allen Unterseiten, der große Titel steht nur noch auf der Startseite; Die Bereichsleiste bleibt beim Scrollen oben stehen; Mitlaufende Preisleiste im Kalkulator mit Preis und Gewinn pro Stück; Feine Linien statt Balken neben den Kartenüberschriften; Einstellungen im Kalkulator in fünf aufklappbare Gruppen mit Kurzübersicht aufgeteilt; Startseite: Titel „Übersicht“, Hinweis für den Einstieg, gleichmäßige Kacheln und Schnellzugriffe; Gleich breite Knöpfe „Als Auftrag/Angebot übernehmen“, Beträge mit gleich breiten Ziffern, flachere Eingabefelder auf dem Handy
@@ -402,7 +403,7 @@ Fehler und Warnungen erscheinen als farbiger Balken, der vom oberen Bildschirmra
 | Live-Wechselkurse sind nicht erreichbar | Warnung | Einmal pro Sitzung bei einer anderen Währung als EUR |
 | Bitte eine Aufgabe und ein Intervall über 0 eingeben | Warnung | Leere Wartungsaufgabe |
 | Keine neuen Kunden gefunden | Warnung | Kundenübernahme ohne neue Namen |
-| Unerwarteter Fehler | Fehler | Jeder andere Programmfehler, mit Fehlertext |
+| Unerwarteter Fehler | Fehler | Jeder andere Programmfehler, mit Fehlertext. Fehler aus fremden Skripten (z. B. vom Browser beim Teilen oder von Browser-Erweiterungen) werden nicht angezeigt, weil sie nichts mit dem Kalkulator zu tun haben. |
 
 ## Datenspeicherung
 
