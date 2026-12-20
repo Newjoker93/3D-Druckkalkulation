@@ -4,12 +4,13 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 
 ## Version
 
-Aktuelle Version: **3.6.0** (20.12.2026)
+Aktuelle Version: **3.7.0** (20.12.2026)
 
 Die Versionsnummer steht in der App unter Einstellungen → Über diese App.
 
 ### Änderungsverlauf
 
+- **3.7.0** (20.12.2026): Als App auf dem Home-Bildschirm installierbar, mit eigenem App-Symbol und Offline-Nutzung; Einrichtungsassistent beim ersten Start, jederzeit unter Einstellungen erneut startbar, mit Import einer Sicherung; Verkaufskanäle (Direktverkauf, PayPal, Etsy, eBay, Kleinanzeigen, eigener Shop) mit hinterlegten Gebühren, Kanal im Auftrag und Auswertung je Kanal
 - **3.6.0** (20.12.2026): Eigene Strich-Symbole statt Emojis in Menüleiste, Pfadzeile, Bereichskacheln, Überschriften, Schnellzugriffen und den Knöpfen der Preiskarte; Die Symbole nehmen die Farbe des gewählten Farbthemas an; Symbole aus Tabler Icons (MIT-Lizenz), direkt eingebaut und offline nutzbar
 - **3.5.0** (19.12.2026): Schmalerer Kopfbereich auf allen Unterseiten, der große Titel steht nur noch auf der Startseite; Die Bereichsleiste bleibt beim Scrollen oben stehen; Mitlaufende Preisleiste im Kalkulator mit Preis und Gewinn pro Stück; Feine Linien statt Balken neben den Kartenüberschriften; Einstellungen im Kalkulator in fünf aufklappbare Gruppen mit Kurzübersicht aufgeteilt; Startseite: Titel „Übersicht“, Hinweis für den Einstieg, gleichmäßige Kacheln und Schnellzugriffe; Gleich breite Knöpfe „Als Auftrag/Angebot übernehmen“, Beträge mit gleich breiten Ziffern, flachere Eingabefelder auf dem Handy
 - **3.4.2** (19.12.2026): Titel und Untertitel in der Handy-Ansicht mittig
@@ -126,7 +127,19 @@ Die längeren Texte dieser Seiten gibt es auf Deutsch und Englisch, in den übri
 4. Den Verkaufspreis oben, die Aufschlüsselung unter **Kosten pro Stück** und die Rabattpreise unter **Mengenrabatt** ablesen.
 5. Oben rechts über die Farbpunkte das gewünschte Farbthema wählen.
 
-Auf dem iPhone: In Safari auf das Teilen-Symbol tippen und „Zum Home-Bildschirm" wählen, dann startet der Kalkulator wie eine App.
+Beim allerersten Öffnen führt ein **Einrichtungsassistent** in fünf kurzen Schritten durch Sprache und Währung, Drucker und Material, Verkaufskanal, Stundenlohn und Marge sowie die Firmendaten. Jeder Schritt lässt sich überspringen, und alles kann später geändert werden. Über **Einstellungen → Einrichtungsassistent starten** öffnest du ihn jederzeit wieder. Auf der ersten Seite kannst du stattdessen auch direkt eine Sicherung importieren.
+
+## Als App auf dem Home-Bildschirm
+
+Der Kalkulator lässt sich wie eine richtige App installieren, mit eigenem Symbol, ohne Browserleisten und auch ohne Internet nutzbar:
+
+- **iPhone/iPad:** Die Seite in Safari öffnen, auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.
+- **Android:** Die Seite in Chrome öffnen, im Menü ⋮ auf „App installieren“ oder „Zum Startbildschirm hinzufügen“ tippen.
+- **PC:** In Chrome oder Edge erscheint in der Adressleiste ein Symbol zum Installieren.
+
+Wichtig für das iPhone: Die App auf dem Home-Bildschirm hat einen eigenen Speicher und sieht die Daten aus Safari nicht. Wenn du den Kalkulator vorher in Safari benutzt hast, lade dort unter **Einstellungen → Datensicherung** die Sicherung herunter und importiere sie in der App auf der ersten Seite des Einrichtungsassistenten (oder unter Einstellungen → Datensicherung).
+
+Online lädt die App immer die neueste Version von GitHub, offline die zuletzt gespeicherte. Die Wechselkurse brauchen eine Internetverbindung, sonst werden die zuletzt geladenen Kurse verwendet.
 
 ## Eingabefelder
 
@@ -146,6 +159,7 @@ Die Einstellungen sind in fünf Gruppen aufgeteilt, die du auf- und zuklappen ka
 
 | Feld | Bedeutung | Startwert |
 |---|---|---|
+| Verkaufskanal | Trägt die Gebühren der Plattform automatisch ein (siehe unten) | Ohne Angabe |
 | Filament (€/kg) | Einkaufspreis pro Kilogramm | 20 |
 | Strom (€/kWh) | Dein Strompreis | 0,35 |
 | Material | Setzt die Leistung automatisch | PLA |
@@ -173,6 +187,21 @@ Zwei Schalter steuern außerdem:
 - **Versand dem Kunden berechnen:** Ist er aktiv, wird der Versand zusätzlich zum Teilepreis ausgewiesen. Ist er aus, trägst du den Versand selbst, und er fließt anteilig in die Selbstkosten ein.
 
 Die Startwerte sind Beispielwerte. Bitte passe sie an dein Gerät, dein Material und deine tatsächlichen Kosten an.
+
+### Verkaufskanäle
+
+In der Gruppe **Verkauf & Versand** wählst du, wo du verkaufst. Die App trägt dann die prozentuale und die feste Gebühr pro Bestellung ein. Änderst du die Werte, merkt sich die App deine Werte für diesen Kanal. Stand der Vorlagen: Dezember 2026.
+
+| Kanal | Gebühr | Zusammensetzung |
+|---|---|---|
+| Direktverkauf | 0 % | Bar oder Überweisung |
+| Direkt mit PayPal | 2,49 % + 0,35 € | PayPal „Waren und Dienstleistungen“ |
+| Etsy | 10,5 % + 0,48 € | 6,5 % Transaktionsgebühr + 4 % + 0,30 € Zahlungsabwicklung + 0,20 USD Einstellgebühr; ohne Offsite Ads |
+| eBay (gewerblich) | 14 % + 0,45 € | z. B. Möbel & Wohnen oder Bastelbedarf, je nach Kategorie anders; 0,35 € bei Bestellungen bis 10 € |
+| Kleinanzeigen | 0 % | Die Gebühr von „Sicher bezahlen“ zahlt der Käufer |
+| Eigener Shop | 0 % | Gebühren deines Zahlungsanbieters selbst eintragen |
+
+Plattformen ändern ihre Gebühren regelmäßig. Prüfe die Werte deshalb ab und zu auf der Seite der jeweiligen Plattform.
 
 ## Maschinenkosten
 
@@ -307,7 +336,7 @@ Eine direkte Verbindung zum Drucker oder zu Bambu Studio ist nicht möglich: Bam
 
 ## Aufträge
 
-Im Kalkulator legt der Knopf „Als Auftrag übernehmen“ die aktuelle Berechnung als Auftrag an: Produktname (aus dem Feld „Produktname“ der Produktliste, sonst „Auftrag n“), Menge, Preis pro Stück, Gesamtpreis, Versand, Gewinn, Materialverbrauch und Druckzeit werden dabei festgehalten. Spätere Änderungen im Kalkulator ändern bestehende Aufträge nicht.
+Im Kalkulator legt der Knopf „Als Auftrag übernehmen“ die aktuelle Berechnung als Auftrag an: Produktname (aus dem Feld „Produktname“ der Produktliste, sonst „Auftrag n“), Menge, Preis pro Stück, Gesamtpreis, Versand, Gewinn, Materialverbrauch und Druckzeit werden dabei festgehalten. Spätere Änderungen im Kalkulator ändern bestehende Aufträge nicht. Der gewählte Verkaufskanal wird mitgespeichert und lässt sich im Auftrag ändern.
 
 Im Bereich **Aufträge** trägst du Kunde, Termin und Notiz ein und setzt den Status: angefragt, in Druck, versendet, bezahlt oder storniert. Die Farbe am linken Rand zeigt den Status. Oben filterst du nach Status, „Offen“ zeigt angefragte und laufende Aufträge. Die Zahl im Menü zeigt die offenen Aufträge. Löschen geht mit zweimaligem Tippen.
 
@@ -318,6 +347,7 @@ Gezählt werden nur Aufträge mit Status in Druck, versendet oder bezahlt, jewei
 - **Kennzahlen** für das gewählte Jahr: Umsatz, Gewinn, Aufträge, Druckstunden, durchschnittliche Marge und offene Aufträge
 - **Monatsdiagramm** mit Umsatz (blau) und Gewinn (grün); ein Tipp auf einen Monat zeigt die Werte
 - **Top-Produkte** nach Umsatz
+- **Verkaufskanäle**: Umsatz, Gewinn und Marge je Kanal, sortiert nach Gewinn
 - **Kleinunternehmergrenze**: Umsatz des laufenden Kalenderjahres im Verhältnis zur Grenze von 25.000 € (für das Folgejahr) und 100.000 € (im laufenden Jahr). Die Anzeige ist nur ein Richtwert und keine Steuerberatung.
 
 ## Protokoll
@@ -376,11 +406,11 @@ Fehler und Warnungen erscheinen als farbiger Balken, der vom oberen Bildschirmra
 
 ## Datenspeicherung
 
-Alle Daten werden im `localStorage` deines Browsers gespeichert: Einstellungen unter `druckkalk-v1`, Produkte unter `druckkalk-prod`, Aufträge unter `druckkalk-orders`, das Protokoll unter `druckkalk-log`, die Drucker unter `druckkalk-printers`, Angebote unter `druckkalk-quotes`, Firmendaten unter `druckkalk-firm`, Kunden unter `druckkalk-customers`, Wartungsaufgaben unter `druckkalk-maint`, Fotos unter `druckkalk-img:…`, die Nummernkreise unter `druckkalk-seq`, Sprache, Währung und Farbthema unter `druckkalk-lang`, `druckkalk-cur` und `druckkalk-th`. Sichere deine Daten regelmäßig über die Datensicherung, besonders auf dem iPhone. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
+Alle Daten werden im `localStorage` deines Browsers gespeichert: Einstellungen unter `druckkalk-v1`, Produkte unter `druckkalk-prod`, Aufträge unter `druckkalk-orders`, das Protokoll unter `druckkalk-log`, die Drucker unter `druckkalk-printers`, Angebote unter `druckkalk-quotes`, Firmendaten unter `druckkalk-firm`, Kunden unter `druckkalk-customers`, Wartungsaufgaben unter `druckkalk-maint`, Fotos unter `druckkalk-img:…`, die Nummernkreise unter `druckkalk-seq`, Sprache, Währung und Farbthema unter `druckkalk-lang`, `druckkalk-cur` und `druckkalk-th`, der gewählte Verkaufskanal unter `druckkalk-ch` und deine angepassten Kanalgebühren unter `druckkalk-channels`. Sichere deine Daten regelmäßig über die Datensicherung, besonders auf dem iPhone. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
 
 ## Veröffentlichung mit GitHub Pages
 
-1. Die Datei als `index.html` in das Repository hochladen.
+1. Diese Dateien in das Repository hochladen: `index.html`, `README.md`, `manifest.webmanifest`, `sw.js`, `icon-180.png`, `icon-192.png` und `icon-512.png`. Die Zusatzdateien sorgen für das App-Symbol und die Offline-Nutzung; ohne sie funktioniert der Kalkulator trotzdem.
 2. Unter **Settings → Pages** die Veröffentlichung vom Hauptzweig (`main`) aktivieren.
 3. Die angezeigte Adresse an Freunde schicken, sie funktioniert in jedem Browser, auch in Safari auf dem iPhone.
 
