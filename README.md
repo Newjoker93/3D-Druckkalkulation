@@ -4,12 +4,13 @@ Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzei
 
 ## Version
 
-Aktuelle Version: **3.7.2** (20.12.2026)
+Aktuelle Version: **4.0.0** (21.12.2026)
 
 Die Versionsnummer steht in der App unter Einstellungen → Über diese App.
 
 ### Änderungsverlauf
 
+- **4.0.0** (21.12.2026): Warenkorb im Kalkulator: mehrere Produkte sammeln und daraus ein Angebot oder einen Auftrag erstellen; Aufträge, Angebote, Auftragsbestätigungen und Rechnungen mit mehreren Positionen und Rabatt auf den ganzen Auftrag; bestehende Daten werden automatisch übernommen; Sets aus mehreren Teilen mit eigener Anzahl, Gewicht, Druckzeit und Material je Teil; Fotos in der Browser-Datenbank mit viel mehr Platz, Speicheranzeige unter Datensicherung; Menüleiste unten auf Handy und Tablet, Suche über Kunden, Aufträge, Angebote, Produkte, Materialien und Seiten; Wischen vom linken Rand zurück in der App auf dem Home-Bildschirm; Gewinnampel im Kalkulator mit besser lesbaren Farben
 - **3.7.2** (20.12.2026): Bessere Lesbarkeit in allen Farbthemen: im weißen Design waren „Neue Kalkulation“ und die Knöpfe im Einrichtungsassistenten nicht lesbar; Kräftigere Farben der Preiskarte und Preisleiste in Violett, Blau, Grün, Sonnenuntergang, Rot und Rosa, damit die weiße Schrift gut lesbar ist; Dunklere Warnleiste und Erfolgsmeldung, besser lesbare Pfadzeile und Gebührenhinweis im weißen Design
 - **3.7.1** (20.12.2026): Rote Meldung „Script error“ beim Teilen in Safari behoben: Fehler aus fremden Skripten (vom Browser oder von Erweiterungen) werden nicht mehr angezeigt
 - **3.7.0** (20.12.2026): Als App auf dem Home-Bildschirm installierbar, mit eigenem App-Symbol und Offline-Nutzung; Einrichtungsassistent beim ersten Start, jederzeit unter Einstellungen erneut startbar, mit Import einer Sicherung; Verkaufskanäle (Direktverkauf, PayPal, Etsy, eBay, Kleinanzeigen, eigener Shop) mit hinterlegten Gebühren, Kanal im Auftrag und Auswertung je Kanal
@@ -77,7 +78,7 @@ Die Versionsnummer steht in der App unter Einstellungen → Über diese App.
 
 ## Aufbau
 
-Die App öffnet mit der **Startseite**. Oben gibt es immer die Leiste Start · Verkauf · Werkstatt · Wissen · Einstellungen, darunter eine Pfadzeile (zum Beispiel „Start › Verkauf › Aufträge“), über die du zurückspringst. Der große Titel steht nur auf der Startseite, auf allen anderen Seiten ist der Kopfbereich schmaler. Sobald du nach unten scrollst, bleibt die Leiste mit den Bereichen oben am Bildschirmrand stehen. Die Symbole in Menüleiste, Pfadzeile, Kacheln und Überschriften nehmen die Farbe des gewählten Farbthemas an.
+Die App öffnet mit der **Startseite**. Die Leiste mit den Bereichen Start · Verkauf · Werkstatt · Wissen · Einstellungen sitzt auf Handy und Tablet unten am Bildschirm, wie bei einer App. Am Verkauf-Symbol zeigt eine Zahl die offenen Aufträge. Am PC steht die Leiste oben und bleibt beim Scrollen sichtbar. Auf den Unterseiten zeigt eine Pfadzeile (zum Beispiel „Start › Verkauf › Aufträge“), wo du bist, und führt zurück. Der große Titel steht nur auf der Startseite, auf allen anderen Seiten ist der Kopfbereich schmaler. Die Symbole in Menüleiste, Pfadzeile, Kacheln und Überschriften nehmen die Farbe des gewählten Farbthemas an.
 
 | Bereich | Unterseiten |
 |---|---|
@@ -88,6 +89,14 @@ Die App öffnet mit der **Startseite**. Oben gibt es immer die Leiste Start · V
 | ⚙️ Einstellungen | Sprache, Währung, Farbthema, Firmendaten, Datensicherung |
 
 Jede Seite hat eine eigene Adresse wie `…/#auftraege` oder `…/#wartung`, die du als Lesezeichen speichern kannst.
+
+### Suche
+
+Die Lupe oben rechts öffnet die Suche (am PC auch mit Strg+K oder der Taste /). Sie findet Kunden, Aufträge (auch über Positionen, Notizen und Rechnungsnummern), Angebote, Produkte, Materialien, Einträge der Fehlerdiagnose, Drucker und Seiten. Ein Tipp auf einen Treffer öffnet die passende Seite und hebt den Eintrag kurz hervor, die Eingabetaste öffnet den ersten Treffer.
+
+### Wischen zum Zurückgehen
+
+In der App auf dem Home-Bildschirm des iPhones wischst du vom linken Rand nach rechts, um eine Seite zurückzugehen, wie in anderen iPhone-Apps. In Safari und auf Android übernimmt das der Browser bzw. das System, deshalb ist die Geste dort nicht zusätzlich eingebaut.
 
 ## Startseite
 
@@ -103,7 +112,7 @@ Alle Rechnungen aus den Aufträgen mit Nummer, Datum, Kunde, Betrag und Status: 
 
 ## Produktkatalog
 
-Alle im Kalkulator gespeicherten Produkte mit Foto, Beschreibung, Preis für 1 Stück mit den aktuellen Einstellungen und Gewinn. Fotos werden auf 640 Pixel verkleinert und im Browser gespeichert (`druckkalk-img:<Produktname>`). Der Browser-Speicher ist begrenzt, bei vielen Fotos erscheint „Speicher voll“. „Im Kalkulator öffnen“ lädt das Produkt in den Kalkulator.
+Alle im Kalkulator gespeicherten Produkte mit Foto, Beschreibung, Preis für 1 Stück mit den aktuellen Einstellungen und Gewinn. Fotos werden auf 640 Pixel verkleinert und in der Browser-Datenbank (IndexedDB) gespeichert. Dort ist ein Vielfaches an Platz als im normalen Browser-Speicher, sodass auch viele Fotos kein „Speicher voll“ mehr auslösen. „Im Kalkulator öffnen“ lädt das Produkt in den Kalkulator.
 
 ## Wartungsplan
 
@@ -154,6 +163,10 @@ Online lädt die App immer die neueste Version von GitHub, offline die zuletzt g
 | Druckzeit Stunden / Minuten | Dauer eines Druckvorgangs laut Slicer |
 | Stückzahl | Anzahl der Teile in der Bestellung |
 | Nachbearbeitung (Min.) | Arbeitszeit pro Stück (Stützen entfernen, Schleifen, Verpacken) |
+
+#### Sets aus mehreren Teilen
+
+Besteht ein Produkt aus mehreren Druckteilen (zum Beispiel Figur und Sockel), setzt du oben im Feld „Das Teil“ das Häkchen **Set aus mehreren Teilen**. Für jedes Teil trägst du Bezeichnung, Anzahl pro Set, Gewicht, Druckzeit und Material ein. Gewicht und Druckzeit werden automatisch zusammengezählt (die Felder darunter sind dann gesperrt), der Strom wird je Teil mit der Leistung seines Materials berechnet. „Wie Drucker-Einstellung“ nimmt die eingestellte Druckerleistung. Die Stückzahl zählt dann ganze Sets. In Aufträgen, Angeboten und auf Rechnungen steht unter dem Produktnamen, woraus das Set besteht (zum Beispiel „1× Figur, 2× Sockel“). Gespeicherte Produkte merken sich ihre Teile. Beim Laden einer Slicer-Datei wird das Set ausgeschaltet.
 
 ### Deine Einstellungen
 
@@ -344,13 +357,21 @@ Im Kalkulator legt der Knopf „Als Auftrag übernehmen“ die aktuelle Berechnu
 
 Im Bereich **Aufträge** trägst du Kunde, Termin und Notiz ein und setzt den Status: angefragt, in Druck, versendet, bezahlt oder storniert. Die Farbe am linken Rand zeigt den Status. Oben filterst du nach Status, „Offen“ zeigt angefragte und laufende Aufträge. Die Zahl im Menü zeigt die offenen Aufträge. Löschen geht mit zweimaligem Tippen.
 
+## Warenkorb und Aufträge mit mehreren Positionen
+
+Mit **In den Warenkorb** im Kalkulator legst du die aktuelle Berechnung als Position ab. Der Name kommt aus dem Feld „Produktname“, sonst heißt die Position „Position 1“, „Position 2“ usw. Danach kannst du das nächste Produkt kalkulieren und ebenfalls hinzufügen. Der Knopf **Warenkorb** zeigt die Anzahl der Positionen und öffnet die Übersicht mit Zwischensumme, Versand, Gesamtbetrag und Gewinn. Dort benennst du Positionen um, entfernst sie und machst mit einem Tipp ein **Angebot** oder einen **Auftrag** daraus. Der Warenkorb bleibt gespeichert, bis du daraus etwas erstellst oder ihn leerst.
+
+Versand wird pro Auftrag nur einmal berechnet. Die feste Plattformgebühr und nicht weiterberechnete Versandkosten, die in jeder einzelnen Kalkulation stecken, werden ab der zweiten Position beim Gewinn wieder herausgerechnet, damit sie nicht doppelt zählen.
+
+In Aufträgen und Angeboten mit mehreren Positionen stehen die Positionen mit Menge, Einzelpreis und Summe, einzelne Positionen lassen sich entfernen. Jeder Auftrag und jedes Angebot hat außerdem das Feld **Rabatt auf den ganzen Auftrag** in Prozent. Der Rabatt mindert Umsatz und Gewinn und erscheint auf Angebot, Auftragsbestätigung und Rechnung als eigene Zeile. Bestehende Aufträge und Angebote aus früheren Versionen werden automatisch als Aufträge mit einer Position übernommen.
+
 ## Auswertung
 
 Gezählt werden nur Aufträge mit Status in Druck, versendet oder bezahlt, jeweils ohne MwSt. Der Umsatz enthält den Versand, der dem Kunden berechnet wird.
 
 - **Kennzahlen** für das gewählte Jahr: Umsatz, Gewinn, Aufträge, Druckstunden, durchschnittliche Marge und offene Aufträge
 - **Monatsdiagramm** mit Umsatz (blau) und Gewinn (grün); ein Tipp auf einen Monat zeigt die Werte
-- **Top-Produkte** nach Umsatz
+- **Top-Produkte** nach Umsatz, bei Aufträgen mit mehreren Positionen je Position gezählt
 - **Verkaufskanäle**: Umsatz, Gewinn und Marge je Kanal, sortiert nach Gewinn
 - **Kleinunternehmergrenze**: Umsatz des laufenden Kalenderjahres im Verhältnis zur Grenze von 25.000 € (für das Folgejahr) und 100.000 € (im laufenden Jahr). Die Anzeige ist nur ein Richtwert und keine Steuerberatung.
 
@@ -385,6 +406,8 @@ Druck-, Bett- und Trocknungswerte stammen aus dem Bambu Lab Wiki (Filament Guide
 
 Unter **Einstellungen → Datensicherung** kopierst oder lädst du eine Sicherung aller Daten (Einstellungen, Produkte, Aufträge, Protokoll, Sprache, Währung, Farbthema). Auf dem anderen Gerät fügst du sie ein oder lädst die Datei und tippst auf „Importieren“. Vorhandene Daten werden dabei überschrieben. In der Vorschau bei Claude ist nur das Kopieren möglich, auf GitHub Pages auch das Herunterladen als Datei.
 
+Die Sicherung enthält auch die Fotos aus der Browser-Datenbank. Unter der Datensicherung zeigt die App, wie viel Speicher belegt ist: die Daten im Browser-Speicher (begrenzt auf etwa 5 MB), die Fotos in der Browser-Datenbank und, falls der Browser es meldet, den freien Platz. Die App bittet den Browser außerdem, die Daten dauerhaft zu behalten.
+
 ## Fehlermeldungen
 
 Fehler und Warnungen erscheinen als farbiger Balken, der vom oberen Bildschirmrand hereinfährt: **rot** für Fehler (verschwindet nach etwa 14 Sekunden), **orange** für Warnungen (etwa 9 Sekunden). Mit ✕ schließt du ihn sofort. Kommen mehrere Meldungen zusammen, zeigt der Balken „+n weitere Meldungen“ und blendet sie nacheinander ein.
@@ -410,7 +433,7 @@ Fehler und Warnungen erscheinen als farbiger Balken, der vom oberen Bildschirmra
 
 ## Datenspeicherung
 
-Alle Daten werden im `localStorage` deines Browsers gespeichert: Einstellungen unter `druckkalk-v1`, Produkte unter `druckkalk-prod`, Aufträge unter `druckkalk-orders`, das Protokoll unter `druckkalk-log`, die Drucker unter `druckkalk-printers`, Angebote unter `druckkalk-quotes`, Firmendaten unter `druckkalk-firm`, Kunden unter `druckkalk-customers`, Wartungsaufgaben unter `druckkalk-maint`, Fotos unter `druckkalk-img:…`, die Nummernkreise unter `druckkalk-seq`, Sprache, Währung und Farbthema unter `druckkalk-lang`, `druckkalk-cur` und `druckkalk-th`, der gewählte Verkaufskanal unter `druckkalk-ch` und deine angepassten Kanalgebühren unter `druckkalk-channels`. Sichere deine Daten regelmäßig über die Datensicherung, besonders auf dem iPhone. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
+Alle Daten werden im `localStorage` deines Browsers gespeichert: Einstellungen unter `druckkalk-v1`, Produkte unter `druckkalk-prod`, Aufträge unter `druckkalk-orders`, das Protokoll unter `druckkalk-log`, die Drucker unter `druckkalk-printers`, Angebote unter `druckkalk-quotes`, Firmendaten unter `druckkalk-firm`, Kunden unter `druckkalk-customers`, Wartungsaufgaben unter `druckkalk-maint`, Fotos unter `druckkalk-img:…`, die Nummernkreise unter `druckkalk-seq`, Sprache, Währung und Farbthema unter `druckkalk-lang`, `druckkalk-cur` und `druckkalk-th`, der gewählte Verkaufskanal unter `druckkalk-ch`, deine angepassten Kanalgebühren unter `druckkalk-channels` und der Warenkorb unter `druckkalk-cart`. Die Teile eines Sets stehen in den Einstellungen bzw. beim gespeicherten Produkt. Fotos liegen in der Browser-Datenbank (IndexedDB) `druckkalk`, Speicherbereich `img`; Fotos aus älteren Versionen werden beim ersten Start automatisch dorthin verschoben. Sichere deine Daten regelmäßig über die Datensicherung, besonders auf dem iPhone. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
 
 ## Veröffentlichung mit GitHub Pages
 
