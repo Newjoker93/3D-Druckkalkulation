@@ -4,6 +4,52 @@
 
 Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzeit und Stückzahl ein und erhältst sofort die Selbstkosten, den empfohlenen Verkaufspreis und deinen Gewinn pro Stück. Das Programm besteht aus **einer einzigen HTML-Datei**, läuft komplett im Browser und braucht weder Server noch Konto noch Installation.
 
+![Der Kalkulator am PC: Verkaufspreis, Eingaben, Einstellungen und Kosten nebeneinander](bild-pc.jpg)
+
+## Kurzanleitung in Bildern
+
+### 1. Preis berechnen
+
+![Gewicht, Druckzeit und Stückzahl eintippen, der Preis ändert sich sofort](bild-preis-berechnen.gif)
+
+1. Unter **Verkauf → Kalkulator** Gewicht, Druckzeit und Stückzahl eintragen. Beides steht im Slicer, oder du lädst dort gleich die geslicte Datei.
+2. Der Verkaufspreis oben rechnet bei jeder Eingabe mit.
+3. Weiter unten siehst du alle Kosten pro Stück, deinen Gewinn und die Preise mit Mengenrabatt.
+
+Filamentpreis, Strompreis, Stundenlohn und Marge trägst du einmal unter **Deine Einstellungen** ein. Sie bleiben gespeichert.
+
+### 2. Auftrag anlegen
+
+![Zwei Produkte in den Warenkorb legen und daraus einen Auftrag erstellen](bild-auftrag-anlegen.gif)
+
+1. Jedes Produkt mit **In den Warenkorb** sammeln.
+2. **Warenkorb** öffnen und **Auftrag erstellen** oder **Angebot erstellen** wählen.
+3. Im Auftrag Kunde, Termin und Status ergänzen.
+
+Für ein einzelnes Produkt geht es noch schneller mit **Als Auftrag übernehmen** oder **Als Angebot übernehmen**.
+
+### 3. Rechnung drucken
+
+![Rechnung mit Beispieldaten in der Druckvorschau](bild-rechnung.jpg)
+
+1. Einmalig unter **Einstellungen** die Firmendaten eintragen.
+2. Im Auftrag **Rechnung** antippen. Die Nummer wird automatisch vergeben.
+3. Mit **Drucken** ausdrucken oder als PDF sichern.
+
+### 4. Überblick behalten
+
+![Startseite, Auswertung und Druckwarteschlange auf dem Handy](bild-uebersicht.jpg)
+
+Die **Startseite** zeigt offene Aufträge und fällige Termine, die **Auswertung** Umsatz und Gewinn pro Monat und die **Druckwarteschlange**, wann welcher Druck voraussichtlich fertig ist.
+
+### 5. Nachschlagen
+
+![Materialtabelle und Fehlerdiagnose auf dem Handy](bild-wissen.jpg)
+
+Unter **Wissen** stehen Temperaturen für 12 Filamente und Lösungen für typische Druckprobleme.
+
+Alle Namen, Aufträge und Preise auf den Bildern sind Beispiele. Ausführliche Erklärungen zu jeder Funktion folgen weiter unten.
+
 ## Version
 
 Aktuelle Version: **4.0.0** (21.12.2026)
@@ -310,6 +356,8 @@ Die Kurse kommen von der kostenlosen Frankfurter-API (`api.frankfurter.dev`, Ref
 Kann die Seite die Kurse nicht abrufen (offline, Dienst nicht erreichbar oder die Seite läuft in einer Umgebung, die Anfragen an fremde Server sperrt), nutzt der Kalkulator den zuletzt gespeicherten Kurs. Gibt es keinen, rechnet er mit festen Richtwerten und zeigt den Hinweis „Richtwert, nicht live" an. Diese Richtwerte stehen im Objekt `RATES` in der Datei und sollten gelegentlich aktualisiert werden. Die Kurse sind Referenzkurse und keine Handelskurse, für Zahlungen gelten die Kurse deiner Bank oder Plattform. Beim ersten Öffnen nimmt der Kalkulator die Sprache deines Browsers, wenn sie unterstützt wird (sonst Englisch). Die Wahl wird im Browser gespeichert (`druckkalk-lang`). Die Übersetzungen stehen direkt in der Datei im Objekt `T`, jede Sprache ist eine Liste in derselben Reihenfolge wie die deutschen Texte in `DEK`. Eine weitere Sprache fügst du hinzu, indem du eine Liste ergänzt und eine Option im Auswahlfeld anlegst.
 
 ## Farbthemen
+
+![Die neun Farbthemen: Schwarz, Weiß, Violett, Blau, Grün, Sonnenuntergang, Rot, Gold und Rosa](bild-farbthemen.jpg)
 
 In einer eigenen Zeile unter Sprache und Währung wählst du zwischen Schwarz, Weiß, Violett, Blau, Grün, Sonnenuntergang, Rot, Gold und Rosa. Beim ersten Öffnen ist Gold voreingestellt. Die Wahl wird im Browser gespeichert.
 
