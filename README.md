@@ -1,5 +1,7 @@
 # 3D-Druck Kalkulator
 
+**[App öffnen](https://newjoker93.github.io/3D-Druckkalkulation/)**
+
 Ein kostenloser Preisrechner für 3D-gedruckte Teile. Du gibst Gewicht, Druckzeit und Stückzahl ein und erhältst sofort die Selbstkosten, den empfohlenen Verkaufspreis und deinen Gewinn pro Stück. Das Programm besteht aus **einer einzigen HTML-Datei**, läuft komplett im Browser und braucht weder Server noch Konto noch Installation.
 
 ## Version
@@ -434,12 +436,6 @@ Fehler und Warnungen erscheinen als farbiger Balken, der vom oberen Bildschirmra
 ## Datenspeicherung
 
 Alle Daten werden im `localStorage` deines Browsers gespeichert: Einstellungen unter `druckkalk-v1`, Produkte unter `druckkalk-prod`, Aufträge unter `druckkalk-orders`, das Protokoll unter `druckkalk-log`, die Drucker unter `druckkalk-printers`, Angebote unter `druckkalk-quotes`, Firmendaten unter `druckkalk-firm`, Kunden unter `druckkalk-customers`, Wartungsaufgaben unter `druckkalk-maint`, Fotos unter `druckkalk-img:…`, die Nummernkreise unter `druckkalk-seq`, Sprache, Währung und Farbthema unter `druckkalk-lang`, `druckkalk-cur` und `druckkalk-th`, der gewählte Verkaufskanal unter `druckkalk-ch`, deine angepassten Kanalgebühren unter `druckkalk-channels` und der Warenkorb unter `druckkalk-cart`. Die Teile eines Sets stehen in den Einstellungen bzw. beim gespeicherten Produkt. Fotos liegen in der Browser-Datenbank (IndexedDB) `druckkalk`, Speicherbereich `img`; Fotos aus älteren Versionen werden beim ersten Start automatisch dorthin verschoben. Sichere deine Daten regelmäßig über die Datensicherung, besonders auf dem iPhone. Es werden keine Daten an einen Server übertragen. Die Werte gelten nur für dieses Gerät und diesen Browser. Safari kann gespeicherte Webseitendaten löschen, wenn die Seite lange nicht geöffnet wurde.
-
-## Veröffentlichung mit GitHub Pages
-
-1. Diese Dateien in das Repository hochladen: `index.html`, `README.md`, `manifest.webmanifest`, `sw.js`, `icon-180.png`, `icon-192.png` und `icon-512.png`. Die Zusatzdateien sorgen für das App-Symbol und die Offline-Nutzung; ohne sie funktioniert der Kalkulator trotzdem.
-2. Unter **Settings → Pages** die Veröffentlichung vom Hauptzweig (`main`) aktivieren.
-3. Die angezeigte Adresse an Freunde schicken, sie funktioniert in jedem Browser, auch in Safari auf dem iPhone.
 
 ## Hinweise zum Verkauf in Deutschland
 
