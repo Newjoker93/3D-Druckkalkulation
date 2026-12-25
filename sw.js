@@ -1,6 +1,6 @@
 /* 3D-Druck Kalkulator – Offline-Unterstützung.
    Online wird immer die neueste Version geladen, offline die zuletzt gespeicherte. */
-var CACHE = "druckkalk-4.0.0";
+var CACHE = "druckkalk-4.0.1";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

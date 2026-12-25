@@ -52,12 +52,13 @@ Alle Namen, Aufträge und Preise auf den Bildern sind Beispiele. Ausführliche E
 
 ## Version
 
-Aktuelle Version: **4.0.0** (21.12.2026)
+Aktuelle Version: **4.0.1** (25.12.2026)
 
 Die Versionsnummer steht in der App unter Einstellungen → Über diese App.
 
 ### Änderungsverlauf
 
+- **4.0.1** (25.12.2026): Menüleiste unten: der aktuelle Bereich ist immer richtig markiert, die Zahl der offenen Aufträge aktualisiert sich sofort; Seite „Drucker“: lange Bezeichnungen wie „Maschinenstundensatz“ laufen nicht mehr in das Nachbarfeld
 - **4.0.0** (21.12.2026): Warenkorb im Kalkulator: mehrere Produkte sammeln und daraus ein Angebot oder einen Auftrag erstellen; Aufträge, Angebote, Auftragsbestätigungen und Rechnungen mit mehreren Positionen und Rabatt auf den ganzen Auftrag; bestehende Daten werden automatisch übernommen; Sets aus mehreren Teilen mit eigener Anzahl, Gewicht, Druckzeit und Material je Teil; Fotos in der Browser-Datenbank mit viel mehr Platz, Speicheranzeige unter Datensicherung; Menüleiste unten auf Handy und Tablet, Suche über Kunden, Aufträge, Angebote, Produkte, Materialien und Seiten; Wischen vom linken Rand zurück in der App auf dem Home-Bildschirm; Gewinnampel im Kalkulator mit besser lesbaren Farben
 - **3.7.2** (20.12.2026): Bessere Lesbarkeit in allen Farbthemen: im weißen Design waren „Neue Kalkulation“ und die Knöpfe im Einrichtungsassistenten nicht lesbar; Kräftigere Farben der Preiskarte und Preisleiste in Violett, Blau, Grün, Sonnenuntergang, Rot und Rosa, damit die weiße Schrift gut lesbar ist; Dunklere Warnleiste und Erfolgsmeldung, besser lesbare Pfadzeile und Gebührenhinweis im weißen Design
 - **3.7.1** (20.12.2026): Rote Meldung „Script error“ beim Teilen in Safari behoben: Fehler aus fremden Skripten (vom Browser oder von Erweiterungen) werden nicht mehr angezeigt
