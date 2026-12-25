@@ -448,6 +448,6 @@ Dieses Programm ersetzt keine Steuer- oder Rechtsberatung. Bitte prüfe diese Pu
 
 ## Lizenz
 
-[Hier die gewählte Lizenz eintragen, z. B. MIT. Die Lizenzdatei `LICENSE` im Repository ablegen.]
+Der 3D-Druck Kalkulator steht unter der GNU General Public License, Version 3 (GPL-3.0). Der vollständige Text liegt in der Datei `LICENSE` im Repository.
 
 Die Symbole stammen aus [Tabler Icons](https://tabler.io/icons) (MIT-Lizenz, Copyright (c) 2020-2026 Paweł Kuna). Sie sind direkt in die Datei eingebaut und funktionieren auch offline; der Lizenztext steht am Ende der `index.html`.
